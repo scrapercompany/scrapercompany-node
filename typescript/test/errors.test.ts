@@ -84,11 +84,11 @@ describe('status -> typed error', () => {
   });
 
   it('a 2xx body that is not JSON is an error', async () => {
-    const { fetch } = scriptedFetch(new Response('<html>proxy page</html>', { status: 200 }));
+    const { fetch } = scriptedFetch(new Response('<html>gateway page</html>', { status: 200 }));
     const err = await makeClient(fetch, { maxRetries: 0 })
       .markets.list()
       .catch((e: unknown) => e);
     expect(err).toBeInstanceOf(InvalidResponseError);
-    expect((err as InvalidResponseError).body).toContain('proxy page');
+    expect((err as InvalidResponseError).body).toContain('gateway page');
   });
 });

@@ -11,7 +11,7 @@ export const INITIAL_DELAY_MS = 500;
 export const MAX_DELAY_MS = 30_000;
 export const MAX_RETRY_AFTER_MS = 60_000;
 
-/** Milliseconds from a `Retry-After` header (the API does not send one today, but a proxy might). */
+/** Milliseconds from a `Retry-After` header (the API does not send one today, but a gateway might). */
 export function parseRetryAfter(headers: Headers): number | null {
   const raw = headers.get('retry-after');
   if (!raw) return null;

@@ -44,7 +44,7 @@ export interface ClientOptions {
   maxRetries?: number;
   /** Headers sent with every request. */
   defaultHeaders?: Record<string, string>;
-  /** A custom `fetch` (proxies, tests, Node < 18 polyfills). Defaults to the global one. */
+  /** A custom `fetch` (instrumentation, tests, Node < 18 polyfills). Defaults to the global one. */
   fetch?: typeof fetch;
 }
 

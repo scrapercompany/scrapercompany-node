@@ -247,7 +247,7 @@ const client = new ScraperCompany({
   apiKey: 'sk_...',     // default: process.env.SCRAPERCOMPANY_API_KEY
   timeout: 60_000,      // milliseconds per attempt, default 120000
   maxRetries: 4,        // default 2; 0 turns retries off
-  // fetch: myFetch,    // bring your own fetch (proxies, tests)
+  // fetch: myFetch,    // bring your own fetch (instrumentation, tests)
 });
 
 // Per-call overrides, as the last argument of any method:
