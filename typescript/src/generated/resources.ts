@@ -1150,7 +1150,7 @@ export class Official {
    *
    * Credits: 0 (failed requests are free)
    *
-   * @see https://scrapercompany.com/docs/reference/official-engines
+   * @see https://scrapercompany.com/docs/reference/official
    */
   engines(options?: RequestOptions): Promise<ApiResponse<OfficialEnginesResponse>> {
     return this.client.request<OfficialEnginesResponse>('GET', '/v1/official/engines', {}, options);
