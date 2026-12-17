@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/scrapercompany/scrapercompany-node/actions/workflows/ci.yml/badge.svg)](https://github.com/scrapercompany/scrapercompany-node/actions/workflows/ci.yml)
 
-The official TypeScript/JavaScript client for the [ScraperCompany API](https://scrapercompany.com): live hotel rates from Google Hotels, Booking.com, Expedia, Hotels.com, Agoda, Tripadvisor, Airbnb and Vrbo, Google Flights itineraries, guest reviews and hotels' own direct booking-engine rates, plus Google Search, Maps and Trends, jobs, retail, app-store, YouTube, review-site and real-estate data, as JSON.
+The official TypeScript/JavaScript client for the [ScraperCompany API](https://scrapercompany.com?utm_source=github&utm_medium=referral&utm_campaign=scrapercompany-node): live hotel rates from Google Hotels, Booking.com, Expedia, Hotels.com, Agoda, Tripadvisor, Airbnb and Vrbo, Google Flights itineraries, guest reviews and hotels' own direct booking-engine rates, plus Google Search, Maps and Trends, jobs, retail, app-store, YouTube, review-site and real-estate data, as JSON.
 
-Promise-based, zero runtime dependencies (uses the global `fetch`), ESM and CommonJS, typed end to end, covering all 93 operations in the [OpenAPI spec](https://scrapercompany.com/openapi.json). Every response reports the credits it used, errors are typed per HTTP status, and 429/5xx responses are retried with exponential backoff.
+Promise-based, zero runtime dependencies (uses the global `fetch`), ESM and CommonJS, typed end to end, covering the 93 operations in its snapshot of the [OpenAPI spec](https://scrapercompany.com/openapi.json) (`spec/openapi.json`). The live API has more endpoints than this release wraps; they are listed in the [API docs](https://scrapercompany.com/docs?utm_source=github&utm_medium=referral&utm_campaign=scrapercompany-node). Every response reports the credits it used, errors are typed per HTTP status, and 429/5xx responses are retried with exponential backoff.
 
 ## Install
 
@@ -14,7 +14,7 @@ npm install scrapercompany
 
 > The package is not on npm yet. Until then, build it from this repository: `cd typescript && npm ci && npm pack`, then `npm install ./scrapercompany-*.tgz` in your project.
 
-Node.js 18 or newer. Create an API key at [scrapercompany.com](https://scrapercompany.com) and export it:
+Node.js 18 or newer. Create an API key at [scrapercompany.com](https://scrapercompany.com?utm_source=github&utm_medium=referral&utm_campaign=scrapercompany-node) and export it:
 
 ```bash
 export SCRAPERCOMPANY_API_KEY="sk_your_key"
@@ -35,7 +35,7 @@ console.log(calendar.data.rates[0].rate, calendar.creditsCharged, calendar.credi
 const cal = await client.vrbo.calendar({ property_id: '122942416', months: 12 });
 ```
 
-Full usage, every method with its credit cost, errors and retries: [typescript/README.md](typescript/README.md). API docs: [scrapercompany.com/docs](https://scrapercompany.com/docs).
+Full usage, every method with its credit cost, errors and retries: [typescript/README.md](typescript/README.md). API docs: [scrapercompany.com/docs](https://scrapercompany.com/docs?utm_source=github&utm_medium=referral&utm_campaign=scrapercompany-node).
 
 ## Repository layout
 
