@@ -384,6 +384,27 @@ export class Domain {
   }
 }
 
+/** Fotocasa Spain: https://scrapercompany.com/apis */
+export class Fotocasa {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 500,000+ Spanish homes for sale & rent on Fotocasa with agency phones, prices and sqm.
+   *
+   * Search Spanish real estate listings on Fotocasa by city/province, buy/rent, price, and rooms.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/fotocasa-search
+   */
+  search(
+    params?: T.FotocasaSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.FotocasaSearchResponse>> {
+    return this.client.request<T.FotocasaSearchResponse>('POST', '/v1/fotocasa/search', { body: params ?? {} }, options);
+  }
+}
+
 /** OnTheMarket: https://scrapercompany.com/apis */
 export class Onthemarket {
   constructor(private readonly client: Transport) {}
@@ -407,6 +428,27 @@ export class Onthemarket {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/onthemarket/search', { body: params ?? {} }, options);
+  }
+}
+
+/** Otodom Poland Property: https://scrapercompany.com/apis */
+export class Otodom {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Polish real estate listings for sale or rent on Otodom.pl.
+   *
+   * Search apartments, houses, land, and commercial properties in Poland on Otodom.pl.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/otodom-search
+   */
+  search(
+    params?: T.OtodomSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.OtodomSearchResponse>> {
+    return this.client.request<T.OtodomSearchResponse>('POST', '/v1/otodom/search', { body: params ?? {} }, options);
   }
 }
 
@@ -470,6 +512,28 @@ export class Rightmove {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/rightmove/search', { body: params ?? {} }, options);
+  }
+}
+
+/** US Real Estate Agents: https://scrapercompany.com/apis */
+export class UsRealEstateAgents {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search US licensed real estate agents and brokers across NY, CO, CA, CT, TX, DE, and PA.
+   *
+   * Search official US state real estate licensing registries by state, name, city, brokerage, or
+   * license number.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/us-real-estate-agents-search
+   */
+  search(
+    params: T.UsRealEstateAgentsSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.UsRealEstateAgentsSearchResponse>> {
+    return this.client.request<T.UsRealEstateAgentsSearchResponse>('POST', '/v1/us_real_estate_agents/search', { body: params }, options);
   }
 }
 

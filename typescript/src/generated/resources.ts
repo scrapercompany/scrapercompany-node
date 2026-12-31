@@ -12,21 +12,21 @@ import { WebScraping, Screenshots } from './resources/web.js';
 
 import { GoogleSearch, Bing, GoogleMaps, GoogleTrends, GoogleShopping, Duckduckgo, GoogleAds, Keywords, LinkedinAds, MetaAds, Naver, Similarweb, Yahoo } from './resources/search.js';
 
-import { Amazon, Walmart, Shopify, GooglePlay, AppStore, Alibaba1688, Autoscout24, Autotrader, Cargurus, Craigslist, Ebay, Etsy, Homedepot, Idealo, Karrot, Kijiji, Pricecharting, Recalls, Resy, Reverb, Target, Tcgplayer, Ubereats, Vinted, Zalando } from './resources/ecommerce.js';
+import { Amazon, Walmart, Shopify, GooglePlay, AppStore, Alibaba1688, Autoscout24, Autotrader, Cargurus, Craigslist, Ebay, Etsy, Homedepot, Idealo, Karrot, Kickstarter, Kijiji, Kleinanzeigen, OpenFoodFacts, Pricecharting, Recalls, Resy, Reverb, Subito, Target, Tcgplayer, Ubereats, Vinted, Zalando } from './resources/ecommerce.js';
 
 import { Youtube, Anilist, Bilibili, Bluesky, Dribbble, FacebookPages, GeniusMusic, Goodreads, Instagram, Kick, Letterboxd, Linktree, Pexels, Pinterest, Podcasts, Snapchat, Soundcloud, Spotify, Steam, Substack, Telegram, Threads, Tiktok, TruthSocial, Twitch, X, Zalo } from './resources/social.js';
 
-import { GoogleJobs, Linkedin, Indeed, Careers, Arbeitnow, Bayt, Dice, Naukri, Remotive, Seek, Stepstone, Upwork } from './resources/jobs.js';
+import { GoogleJobs, Linkedin, Indeed, Careers, Arbeitnow, Bayt, Dice, Himalayas, HiringCafe, Jobicy, Naukri, Naukrigulf, Reed, Remoteok, Remotive, Seek, Stepstone, Upwork, WelcomeToTheJungle, Wellfound, Xing } from './resources/jobs.js';
 
-import { Zillow, Redfin, Realtor, Crexi, Streeteasy, Apartments, Domain, Onthemarket, Properati, Rightmove, Zoopla } from './resources/real_estate.js';
+import { Zillow, Redfin, Realtor, Crexi, Streeteasy, Apartments, Domain, Fotocasa, Onthemarket, Otodom, Properati, Rightmove, UsRealEstateAgents, Zoopla } from './resources/real_estate.js';
 
-import { Draftkings, Events, FacebookEvents, Meetup, Odds } from './resources/events.js';
+import { Draftkings, Espn, Events, FacebookEvents, Meetup, Odds, Transfermarkt } from './resources/events.js';
 
-import { Banking, Coingecko, Compliance, CryptoPerpetuals, Defillama, Dexscreener, EarningsCalendar, Finance, Finviz, SecEdgar, Tax, UsTreasury, WorldBank, YahooFinance } from './resources/finance.js';
+import { Banking, Coingecko, Coinpaprika, Compliance, CryptoPerpetuals, Defillama, Dexscreener, EarningsCalendar, Fdic, Finance, Finviz, Geckoterminal, SecEdgar, Tax, UsTreasury, WorldBank, YahooFinance } from './resources/finance.js';
 
-import { Bbb, BrazilCnpj, BusinessesForSale, CaliforniaBar, Capterra, Cfpb, Clutch, CodeViolations, Comexstat, CompaniesHouse, CompanyEnrichment, Corporate, Domains, EmailVerifier, EpaEcho, EstoniaCompanies, EuTed, FacebookMarketplace, FederalRegister, FloridaBar, FloridaSunbiz, FloridaUcc, FmcsaCarriers, FranceCompanies, FranceRge, G2, GleifLei, GrantsGov, GreeceGemi, Importyeti, Nhtsa, NorwayBrreg, Npi, Openvc, People, PortugalCompanies, SingaporeAcra, SwitzerlandZefix, Thomasnet, Trustpilot, UkCharities, UkContracts, UsEntities, UsLicenses, UsNonprofits, UsPermits, Usaspending, WebsiteContacts } from './resources/business.js';
+import { Bbb, BrazilCnpj, BusinessesForSale, CaliforniaBar, Capterra, Cfpb, Clutch, CmsHospitals, CodeViolations, Comexstat, CompaniesHouse, CompanyEnrichment, Corporate, Domains, EmailVerifier, EpaEcho, EstoniaCompanies, EuTed, FacebookMarketplace, FederalRegister, FloridaBar, FloridaSunbiz, FloridaUcc, FmcsaCarriers, FranceCompanies, FranceRge, G2, GleifLei, GrantsGov, GreeceGemi, Importyeti, Nhtsa, Northdata, NorwayBrreg, Npi, Openvc, People, PortugalCompanies, SingaporeAcra, SwitzerlandZefix, Thomasnet, Trustpilot, UkCharities, UkContracts, UsAttorneys, UsCongress, UsEntities, UsLicenses, UsNonprofits, UsPermits, Usaspending, WebsiteContacts, Ycombinator } from './resources/business.js';
 
-import { Archive, Arxiv, DockerHub, Email, Geo, Github, HackerNews, Nominatim, Npm, Nuget, Nvd, Nws, Openalex, Orcid, Packagist, Pubmed, Reference, StackExchange, TechStack, Telecom, VscodeMarketplace, Weather, Wikipedia } from './resources/developer.js';
+import { Archive, Arxiv, Clinicaltrials, Crossref, DockerHub, Email, FirefoxAddons, Geo, Github, HackerNews, Huggingface, Nominatim, Npm, Nuget, Nvd, Nws, Openalex, Orcid, Packagist, Pubmed, Reference, StackExchange, TechStack, Telecom, VscodeMarketplace, Weather, Wikipedia, Wordpress } from './resources/developer.js';
 
 import { Datasets, AsyncJobs, Markets, Account, StoredRates } from './resources/data.js';
 
@@ -127,11 +127,15 @@ export class Resources {
   get homedepot(): Homedepot { return this.#get('homedepot', Homedepot); }
   get idealo(): Idealo { return this.#get('idealo', Idealo); }
   get karrot(): Karrot { return this.#get('karrot', Karrot); }
+  get kickstarter(): Kickstarter { return this.#get('kickstarter', Kickstarter); }
   get kijiji(): Kijiji { return this.#get('kijiji', Kijiji); }
+  get kleinanzeigen(): Kleinanzeigen { return this.#get('kleinanzeigen', Kleinanzeigen); }
+  get openFoodFacts(): OpenFoodFacts { return this.#get('openFoodFacts', OpenFoodFacts); }
   get pricecharting(): Pricecharting { return this.#get('pricecharting', Pricecharting); }
   get recalls(): Recalls { return this.#get('recalls', Recalls); }
   get resy(): Resy { return this.#get('resy', Resy); }
   get reverb(): Reverb { return this.#get('reverb', Reverb); }
+  get subito(): Subito { return this.#get('subito', Subito); }
   get target(): Target { return this.#get('target', Target); }
   get tcgplayer(): Tcgplayer { return this.#get('tcgplayer', Tcgplayer); }
   get ubereats(): Ubereats { return this.#get('ubereats', Ubereats); }
@@ -171,11 +175,20 @@ export class Resources {
   get arbeitnow(): Arbeitnow { return this.#get('arbeitnow', Arbeitnow); }
   get bayt(): Bayt { return this.#get('bayt', Bayt); }
   get dice(): Dice { return this.#get('dice', Dice); }
+  get himalayas(): Himalayas { return this.#get('himalayas', Himalayas); }
+  get hiringCafe(): HiringCafe { return this.#get('hiringCafe', HiringCafe); }
+  get jobicy(): Jobicy { return this.#get('jobicy', Jobicy); }
   get naukri(): Naukri { return this.#get('naukri', Naukri); }
+  get naukrigulf(): Naukrigulf { return this.#get('naukrigulf', Naukrigulf); }
+  get reed(): Reed { return this.#get('reed', Reed); }
+  get remoteok(): Remoteok { return this.#get('remoteok', Remoteok); }
   get remotive(): Remotive { return this.#get('remotive', Remotive); }
   get seek(): Seek { return this.#get('seek', Seek); }
   get stepstone(): Stepstone { return this.#get('stepstone', Stepstone); }
   get upwork(): Upwork { return this.#get('upwork', Upwork); }
+  get welcomeToTheJungle(): WelcomeToTheJungle { return this.#get('welcomeToTheJungle', WelcomeToTheJungle); }
+  get wellfound(): Wellfound { return this.#get('wellfound', Wellfound); }
+  get xing(): Xing { return this.#get('xing', Xing); }
   get zillow(): Zillow { return this.#get('zillow', Zillow); }
   get redfin(): Redfin { return this.#get('redfin', Redfin); }
   get realtor(): Realtor { return this.#get('realtor', Realtor); }
@@ -183,24 +196,32 @@ export class Resources {
   get streeteasy(): Streeteasy { return this.#get('streeteasy', Streeteasy); }
   get apartments(): Apartments { return this.#get('apartments', Apartments); }
   get domain(): Domain { return this.#get('domain', Domain); }
+  get fotocasa(): Fotocasa { return this.#get('fotocasa', Fotocasa); }
   get onthemarket(): Onthemarket { return this.#get('onthemarket', Onthemarket); }
+  get otodom(): Otodom { return this.#get('otodom', Otodom); }
   get properati(): Properati { return this.#get('properati', Properati); }
   get rightmove(): Rightmove { return this.#get('rightmove', Rightmove); }
+  get usRealEstateAgents(): UsRealEstateAgents { return this.#get('usRealEstateAgents', UsRealEstateAgents); }
   get zoopla(): Zoopla { return this.#get('zoopla', Zoopla); }
   get draftkings(): Draftkings { return this.#get('draftkings', Draftkings); }
+  get espn(): Espn { return this.#get('espn', Espn); }
   get events(): Events { return this.#get('events', Events); }
   get facebookEvents(): FacebookEvents { return this.#get('facebookEvents', FacebookEvents); }
   get meetup(): Meetup { return this.#get('meetup', Meetup); }
   get odds(): Odds { return this.#get('odds', Odds); }
+  get transfermarkt(): Transfermarkt { return this.#get('transfermarkt', Transfermarkt); }
   get banking(): Banking { return this.#get('banking', Banking); }
   get coingecko(): Coingecko { return this.#get('coingecko', Coingecko); }
+  get coinpaprika(): Coinpaprika { return this.#get('coinpaprika', Coinpaprika); }
   get compliance(): Compliance { return this.#get('compliance', Compliance); }
   get cryptoPerpetuals(): CryptoPerpetuals { return this.#get('cryptoPerpetuals', CryptoPerpetuals); }
   get defillama(): Defillama { return this.#get('defillama', Defillama); }
   get dexscreener(): Dexscreener { return this.#get('dexscreener', Dexscreener); }
   get earningsCalendar(): EarningsCalendar { return this.#get('earningsCalendar', EarningsCalendar); }
+  get fdic(): Fdic { return this.#get('fdic', Fdic); }
   get finance(): Finance { return this.#get('finance', Finance); }
   get finviz(): Finviz { return this.#get('finviz', Finviz); }
+  get geckoterminal(): Geckoterminal { return this.#get('geckoterminal', Geckoterminal); }
   get secEdgar(): SecEdgar { return this.#get('secEdgar', SecEdgar); }
   get tax(): Tax { return this.#get('tax', Tax); }
   get usTreasury(): UsTreasury { return this.#get('usTreasury', UsTreasury); }
@@ -213,6 +234,7 @@ export class Resources {
   get capterra(): Capterra { return this.#get('capterra', Capterra); }
   get cfpb(): Cfpb { return this.#get('cfpb', Cfpb); }
   get clutch(): Clutch { return this.#get('clutch', Clutch); }
+  get cmsHospitals(): CmsHospitals { return this.#get('cmsHospitals', CmsHospitals); }
   get codeViolations(): CodeViolations { return this.#get('codeViolations', CodeViolations); }
   get comexstat(): Comexstat { return this.#get('comexstat', Comexstat); }
   get companiesHouse(): CompaniesHouse { return this.#get('companiesHouse', CompaniesHouse); }
@@ -237,6 +259,7 @@ export class Resources {
   get greeceGemi(): GreeceGemi { return this.#get('greeceGemi', GreeceGemi); }
   get importyeti(): Importyeti { return this.#get('importyeti', Importyeti); }
   get nhtsa(): Nhtsa { return this.#get('nhtsa', Nhtsa); }
+  get northdata(): Northdata { return this.#get('northdata', Northdata); }
   get norwayBrreg(): NorwayBrreg { return this.#get('norwayBrreg', NorwayBrreg); }
   get npi(): Npi { return this.#get('npi', Npi); }
   get openvc(): Openvc { return this.#get('openvc', Openvc); }
@@ -248,19 +271,26 @@ export class Resources {
   get trustpilot(): Trustpilot { return this.#get('trustpilot', Trustpilot); }
   get ukCharities(): UkCharities { return this.#get('ukCharities', UkCharities); }
   get ukContracts(): UkContracts { return this.#get('ukContracts', UkContracts); }
+  get usAttorneys(): UsAttorneys { return this.#get('usAttorneys', UsAttorneys); }
+  get usCongress(): UsCongress { return this.#get('usCongress', UsCongress); }
   get usEntities(): UsEntities { return this.#get('usEntities', UsEntities); }
   get usLicenses(): UsLicenses { return this.#get('usLicenses', UsLicenses); }
   get usNonprofits(): UsNonprofits { return this.#get('usNonprofits', UsNonprofits); }
   get usPermits(): UsPermits { return this.#get('usPermits', UsPermits); }
   get usaspending(): Usaspending { return this.#get('usaspending', Usaspending); }
   get websiteContacts(): WebsiteContacts { return this.#get('websiteContacts', WebsiteContacts); }
+  get ycombinator(): Ycombinator { return this.#get('ycombinator', Ycombinator); }
   get archive(): Archive { return this.#get('archive', Archive); }
   get arxiv(): Arxiv { return this.#get('arxiv', Arxiv); }
+  get clinicaltrials(): Clinicaltrials { return this.#get('clinicaltrials', Clinicaltrials); }
+  get crossref(): Crossref { return this.#get('crossref', Crossref); }
   get dockerHub(): DockerHub { return this.#get('dockerHub', DockerHub); }
   get email(): Email { return this.#get('email', Email); }
+  get firefoxAddons(): FirefoxAddons { return this.#get('firefoxAddons', FirefoxAddons); }
   get geo(): Geo { return this.#get('geo', Geo); }
   get github(): Github { return this.#get('github', Github); }
   get hackerNews(): HackerNews { return this.#get('hackerNews', HackerNews); }
+  get huggingface(): Huggingface { return this.#get('huggingface', Huggingface); }
   get nominatim(): Nominatim { return this.#get('nominatim', Nominatim); }
   get npm(): Npm { return this.#get('npm', Npm); }
   get nuget(): Nuget { return this.#get('nuget', Nuget); }
@@ -277,6 +307,7 @@ export class Resources {
   get vscodeMarketplace(): VscodeMarketplace { return this.#get('vscodeMarketplace', VscodeMarketplace); }
   get weather(): Weather { return this.#get('weather', Weather); }
   get wikipedia(): Wikipedia { return this.#get('wikipedia', Wikipedia); }
+  get wordpress(): Wordpress { return this.#get('wordpress', Wordpress); }
   get datasets(): Datasets { return this.#get('datasets', Datasets); }
   get asyncJobs(): AsyncJobs { return this.#get('asyncJobs', AsyncJobs); }
   get markets(): Markets { return this.#get('markets', Markets); }

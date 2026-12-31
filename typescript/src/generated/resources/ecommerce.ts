@@ -1233,6 +1233,27 @@ export class Karrot {
   }
 }
 
+/** Kickstarter: https://scrapercompany.com/apis */
+export class Kickstarter {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Kickstarter crowdfunding projects with funding totals, backers and deadlines.
+   *
+   * Search live and successful crowdfunding campaigns on Kickstarter by keyword, sort, and state.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/kickstarter-search
+   */
+  search(
+    params?: T.KickstarterSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.KickstarterSearchResponse>> {
+    return this.client.request<T.KickstarterSearchResponse>('POST', '/v1/kickstarter/search', { body: params ?? {} }, options);
+  }
+}
+
 /** Kijiji: https://scrapercompany.com/apis */
 export class Kijiji {
   constructor(private readonly client: Transport) {}
@@ -1253,6 +1274,66 @@ export class Kijiji {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/kijiji/search', { body: params }, options);
+  }
+}
+
+/** Kleinanzeigen.de: https://scrapercompany.com/apis */
+export class Kleinanzeigen {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Germany's #1 classifieds marketplace (Kleinanzeigen.de) with EUR prices, locations and
+   * shipping.
+   *
+   * Search Kleinanzeigen.de ads by keyword, min/max EUR price, and page.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/kleinanzeigen-search
+   */
+  search(
+    params: T.KleinanzeigenSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.KleinanzeigenSearchResponse>> {
+    return this.client.request<T.KleinanzeigenSearchResponse>('POST', '/v1/kleinanzeigen/search', { body: params }, options);
+  }
+}
+
+/** Open Food Facts: https://scrapercompany.com/apis */
+export class OpenFoodFacts {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 3.5M+ packaged food products with barcodes, Nutri-Score, allergens and nutrition facts.
+   *
+   * Search Open Food Facts grocery and CPG products by keyword, category, and brand.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/openfoodfacts-search
+   */
+  search(
+    params?: T.OpenFoodFactsSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.OpenFoodFactsSearchResponse>> {
+    return this.client.request<T.OpenFoodFactsSearchResponse>('POST', '/v1/openfoodfacts/search', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Look up one packaged food product by EAN/UPC barcode.
+   *
+   * Fetch complete brand, ingredients, allergens, Nutri-Score, and per-100g nutrition for one
+   * barcode.
+   *
+   * Credits: 2 per barcode lookup (unknown barcodes and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/openfoodfacts-product
+   */
+  product(
+    params: T.OpenFoodFactsProductRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.OpenFoodFactsProductResponse>> {
+    return this.client.request<T.OpenFoodFactsProductResponse>('POST', '/v1/openfoodfacts/product', { body: params }, options);
   }
 }
 
@@ -1385,6 +1466,28 @@ export class Reverb {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/reverb/listing', { body: params }, options);
+  }
+}
+
+/** Subito.it Italy: https://scrapercompany.com/apis */
+export class Subito {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Italy's #1 classifieds, cars & real estate marketplace (Subito.it) with EUR prices and
+   * geo.
+   *
+   * Search Subito.it listings by keyword, category, ad type, and price range.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/subito-search
+   */
+  search(
+    params?: T.SubitoSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.SubitoSearchResponse>> {
+    return this.client.request<T.SubitoSearchResponse>('POST', '/v1/subito/search', { body: params ?? {} }, options);
   }
 }
 

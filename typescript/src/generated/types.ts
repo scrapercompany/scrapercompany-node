@@ -3924,6 +3924,39 @@ export interface CfpbSearchRequest {
   offset?: number;
 }
 
+/** Search ClinicalTrials.gov v2 clinical studies. */
+export interface ClinicalTrialsSearchRequest {
+  /** Disease or medical condition (e.g. `diabetes`, `lung cancer`, `obesity`). */
+  condition?: string | null;
+  /** Drug, therapy, device, or intervention name (e.g. `semaglutide`, `pembrolizumab`). */
+  intervention?: string | null;
+  /** Lead sponsor or pharmaceutical company (e.g. `Pfizer`, `Eli Lilly`, `Novartis`). */
+  sponsor?: string | null;
+  /**
+   * Recruitment status filter: `RECRUITING`, `NOT_YET_RECRUITING`, `ACTIVE_NOT_RECRUITING`,
+   * `COMPLETED`, `TERMINATED`.
+   */
+  status?: string | null;
+  /** Trial site city, state, or country (e.g. `Boston`, `United States`). */
+  location?: string | null;
+  /** Cursor token returned by `next_page_token` to fetch the next page. */
+  page_token?: string | null;
+  /**
+   * Studies per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
+/** Fetch a single ClinicalTrials.gov v2 study record by NCT ID. */
+export interface ClinicalTrialsStudyRequest {
+  /** ClinicalTrials.gov NCT identifier or study URL (e.g. `NCT04280705`). */
+  nct_id: string;
+}
+
 /** One Clutch.co B2B agency profile in full, by slug or profile URL. */
 export interface ClutchCompanyRequest {
   /** Company slug after /profile/ in a Clutch.co link (e.g. 'bairesdev'). */
@@ -3981,6 +4014,36 @@ export interface ClutchReviewsRequest {
 export interface ClutchSearchRequest {
   /** Agency name, technology, or service keyword. */
   query: string;
+}
+
+/** Search US Medicare-certified hospitals from official CMS Provider Data. */
+export interface CmsHospitalsSearchRequest {
+  /** Hospital name keyword (e.g. `Mayo`, `Mount Sinai`, `Memorial`). */
+  query?: string | null;
+  /** 2-letter US state abbreviation (e.g. `NY`, `CA`, `TX`, `FL`). */
+  state?: string | null;
+  /** Optional US city filter (e.g. `Boston`, `Chicago`). */
+  city?: string | null;
+  /** Optional facility type filter (e.g. `Acute Care`, `Critical Access`, `Childrens`). */
+  hospital_type?: string | null;
+  /** Optional CMS Overall Star Rating filter (1-5). */
+  overall_rating?: number | null;
+  /**
+   * Zero-based pagination offset.
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 20000
+   */
+  offset?: number;
+  /**
+   * Hospitals per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
 }
 
 /** Search Chicago municipal building code violations. */
@@ -4049,6 +4112,38 @@ export interface CoinGeckoSearchRequest {
    * @default 20
    * @minimum 1
    * @maximum 50
+   */
+  limit?: number;
+}
+
+/** Search cryptocurrencies and exchanges on CoinPaprika. */
+export interface CoinPaprikaSearchRequest {
+  /** Coin name, ticker symbol, or exchange name (e.g. 'bitcoin', 'sol', 'binance'). */
+  query: string;
+  /**
+   * Maximum matches per entity type (1-100).
+   *
+   * @default 20
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
+/** Fetch top cryptocurrency tickers with market cap, 24h volume, beta, and ATH drawdown. */
+export interface CoinPaprikaTickersRequest {
+  /**
+   * Quote currency code (e.g. 'USD', 'EUR', 'BTC').
+   *
+   * @default "USD"
+   */
+  quotes?: string;
+  /**
+   * Number of top-ranked tickers to return (1-250).
+   *
+   * @default 50
+   * @minimum 1
+   * @maximum 250
    */
   limit?: number;
 }
@@ -4501,6 +4596,47 @@ export interface CrexiSearchRequest {
    * @maximum 10000
    */
   offset?: number;
+}
+
+/** Look up bibliographic metadata and citation counts for one DOI. */
+export interface CrossRefDoiRequest {
+  /** Digital Object Identifier (e.g. `10.1038/nature14539`) or `doi.org/...` URL. */
+  doi: string;
+}
+
+/** Search 160M+ scholarly works and DOIs in CrossRef. */
+export interface CrossRefSearchRequest {
+  /** Bibliographic search keywords, title, or author (e.g. `CRISPR gene editing`). */
+  query?: string | null;
+  /**
+   * Optional CrossRef type filter (e.g. `journal-article`, `proceedings-article`, `book-chapter`,
+   * `posted-content`).
+   */
+  work_type?: string | null;
+  /** Optional minimum publication year (e.g. `2022`). */
+  from_year?: number | null;
+  /**
+   * Sort field: `relevance`, `is-referenced-by-count`, `published`, `updated`, or `deposited`.
+   *
+   * @default "relevance"
+   */
+  sort?: string;
+  /**
+   * Zero-based pagination offset.
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 10000
+   */
+  offset?: number;
+  /**
+   * Works per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
 }
 
 /** One cruise port's ship calls for a month. */
@@ -5237,6 +5373,59 @@ export interface EpaEchoFacilityRequest {
   registry_id: string;
 }
 
+/** Fetch latest ESPN news headlines and articles for a league. */
+export interface EspnNewsRequest {
+  /** League alias ('atp', 'wta', 'nba', 'nfl', 'epl', 'ucl', 'ufc', 'f1') or ESPN league slug. */
+  league: string;
+  /** Optional ESPN sport slug; inferred automatically for built-in aliases. */
+  sport?: string | null;
+  /**
+   * Maximum news articles to return (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
+/** Fetch live or scheduled ESPN scores, match results, and linescores. */
+export interface EspnScoreboardRequest {
+  /**
+   * League alias ('atp', 'wta', 'nba', 'nfl', 'mlb', 'nhl', 'epl', 'ucl', 'laliga', 'bundesliga',
+   * 'mls', 'ufc', 'f1') or ESPN league slug ('eng.1', 'uefa.champions').
+   */
+  league: string;
+  /**
+   * Optional ESPN sport slug ('tennis', 'basketball', 'football', 'baseball', 'hockey', 'soccer',
+   * 'mma'). Inferred automatically for built-in league aliases.
+   */
+  sport?: string | null;
+  /** Optional date filter in YYYYMMDD or YYYY-MM-DD format (e.g. '20261224'). */
+  dates?: string | null;
+  /**
+   * Maximum events/matches to return (1-200).
+   *
+   * @default 50
+   * @minimum 1
+   * @maximum 200
+   */
+  limit?: number;
+}
+
+/** Fetch ESPN league standings tables by conference/division. */
+export interface EspnStandingsRequest {
+  /**
+   * League alias ('epl', 'nba', 'nfl', 'mlb', 'nhl', 'laliga', 'bundesliga', 'seriea', 'mls') or
+   * ESPN league slug.
+   */
+  league: string;
+  /** Optional ESPN sport slug; inferred automatically for built-in aliases. */
+  sport?: string | null;
+  /** Optional season year (e.g. 2026). */
+  season?: number | null;
+}
+
 /** Read full Estonian Äriregister company profile by registry code or URL. */
 export interface EstoniaCompaniesCompanyRequest {
   /** Estonian 8-digit registry code (e.g. '17449106') or full ariregister.rik.ee URL. */
@@ -5272,7 +5461,7 @@ export interface EtsySearchRequest {
 
 /** Read one EU TED procurement notice by publication number. */
 export interface EuTedNoticeRequest {
-  /** EU TED publication number (e.g. '418722-2016') or ted.europa.eu notice URL. */
+  /** EU TED publication number (e.g. '370737-2026') or ted.europa.eu notice URL. */
   publication_number: string;
 }
 
@@ -5773,6 +5962,38 @@ export interface FacebookPageRequest {
   page: string;
 }
 
+/** Search official FDIC BankFind US insured banking institutions. */
+export interface FdicInstitutionsRequest {
+  /** Bank name or keyword search (e.g. `JPMorgan`, `Community Bank`). */
+  query?: string | null;
+  /** 2-letter US state abbreviation (e.g. `NY`, `CA`, `TX`, `FL`). */
+  state?: string | null;
+  /** Exact FDIC Certificate Number (e.g. `628` for JPMorgan Chase Bank). */
+  cert?: number | null;
+  /**
+   * When true, return only currently active FDIC-insured banks.
+   *
+   * @default true
+   */
+  active_only?: boolean;
+  /**
+   * Zero-based pagination offset.
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 100000
+   */
+  offset?: number;
+  /**
+   * Banks per page (1-100), sorted by total assets descending.
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
 /** Read complete US Federal Register regulatory document metadata by document number. */
 export interface FederalRegisterDocumentRequest {
   /** Federal Register document number (e.g. '2026-10779') or federalregister.gov URL. */
@@ -5879,6 +6100,42 @@ export interface FinvizQuoteRequest {
    * @maximum 100
    */
   news_limit?: number;
+}
+
+/** Search Mozilla Firefox Add-ons (extensions and themes). */
+export interface FirefoxAddonsSearchRequest {
+  /** Extension keyword (e.g. `adblock`, `password`, `vpn`, `ai`). */
+  query?: string | null;
+  /**
+   * Add-on type: `extension`, `statictheme`, `dictionary`, or `language`.
+   *
+   * @default "extension"
+   */
+  addon_type?: string | null;
+  /** Optional AMO category slug (e.g. `privacy-security`, `web-development`, `shopping`). */
+  category?: string | null;
+  /**
+   * Sort order: `users`, `relevance`, `rating`, `hotness`, `downloads`, `updated`, or `created`.
+   *
+   * @default "users"
+   */
+  sort?: string;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Add-ons per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
 }
 
 /** Fetch FlightStats airport arrivals or departures board by airport code or URL. */
@@ -6480,6 +6737,51 @@ export interface FmcsaSearchRequest {
   limit?: number;
 }
 
+/** Search Spanish homes for sale or rent on Fotocasa. */
+export interface FotocasaSearchRequest {
+  /**
+   * Spanish city/province (`madrid`, `barcelona`, `valencia`, `malaga`, `alicante`, `sevilla`,
+   * `mallorca`, `zaragoza`, `spain`) or 9-part Fotocasa `combinedLocationIds`.
+   *
+   * @default "madrid"
+   */
+  location?: string;
+  /**
+   * Transaction type: `buy` or `rent`.
+   *
+   * @default "buy"
+   */
+  operation?: string;
+  /**
+   * Property category: `home`, `commercial`, `office`, `garage`, or `land`.
+   *
+   * @default "home"
+   */
+  property_type?: string;
+  /** Optional minimum price in EUR. */
+  min_price?: number | null;
+  /** Optional maximum price in EUR. */
+  max_price?: number | null;
+  /** Optional minimum bedrooms. */
+  min_rooms?: number | null;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Properties per page (1-30).
+   *
+   * @default 30
+   * @minimum 1
+   * @maximum 30
+   */
+  limit?: number;
+}
+
 /** Read a complete French company profile by SIREN, SIRET, or portal URL. */
 export interface FranceCompaniesCompanyRequest {
   /** 9-digit French SIREN, 14-digit SIRET, or annuaire-entreprises.data.gouv.fr URL. */
@@ -6552,6 +6854,55 @@ export interface G2ReviewsRequest {
    * The 25 newest in that rating.
    */
   stars?: number | null;
+}
+
+/** Search on-chain DEX liquidity pools by token symbol, name, or address. */
+export interface GeckoTerminalSearchRequest {
+  /** Token symbol, name, or contract/pool address (e.g. `BONK`, `PEPE`, `WETH`). */
+  query: string;
+  /** Optional chain slug filter (e.g. `solana`, `eth`, `base`, `arbitrum`). */
+  network?: string | null;
+  /**
+   * 1-based page number (1-10).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 10
+   */
+  page?: number;
+  /**
+   * Pools per page (1-20).
+   *
+   * @default 20
+   * @minimum 1
+   * @maximum 20
+   */
+  limit?: number;
+}
+
+/** Fetch trending on-chain DEX pools across all chains or on one network. */
+export interface GeckoTerminalTrendingRequest {
+  /**
+   * Optional GeckoTerminal chain slug (e.g. `solana`, `eth`, `base`, `arbitrum`, `bsc`). Omit for
+   * all chains.
+   */
+  network?: string | null;
+  /**
+   * 1-based page number (1-10).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 10
+   */
+  page?: number;
+  /**
+   * Pools per page (1-20).
+   *
+   * @default 20
+   * @minimum 1
+   * @maximum 20
+   */
+  limit?: number;
 }
 
 /** Read Genius artist profile, followers, social handles, and bio. */
@@ -7905,6 +8256,54 @@ export interface HackerNewsUserRequest {
   username: string;
 }
 
+/** Fetch remote jobs from Himalayas.app (120,000+ listings) with offset pagination. */
+export interface HimalayasJobsRequest {
+  /** Optional title, company, or category keyword filter applied to the page. */
+  query?: string | null;
+  /**
+   * Optional country/region substring filter on location restrictions (e.g. 'United States',
+   * 'Europe').
+   */
+  location?: string | null;
+  /** Optional seniority filter (e.g. 'Senior', 'Mid-level', 'Entry-level'). */
+  seniority?: string | null;
+  /**
+   * Zero-based offset for pagination (multiples of 20).
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 100000
+   */
+  offset?: number;
+  /**
+   * Maximum jobs to return per page (1-20).
+   *
+   * @default 20
+   * @minimum 1
+   * @maximum 20
+   */
+  limit?: number;
+}
+
+/** Search cross-ATS company career-site jobs on Hiring.Cafe. */
+export interface HiringCafeJobsRequest {
+  /**
+   * Job title, skill, or keyword to search across 40+ ATS platforms (e.g. 'python', 'machine
+   * learning', 'account executive').
+   */
+  query: string;
+  /** Optional workplace filter: 'remote', 'hybrid', or 'onsite'. */
+  workplace_type?: string | null;
+  /**
+   * Maximum job listings to return (1-100).
+   *
+   * @default 50
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
 /** One Home Depot product, by item id or link. */
 export interface HomeDepotProductRequest {
   /** The 9-digit item id (the number at the end of a product link, or `item_id` from a search). */
@@ -8281,6 +8680,52 @@ export interface HotelsSearchRequest {
   limit?: number;
 }
 
+/** Search open-source AI datasets on Hugging Face Hub. */
+export interface HuggingFaceDatasetsRequest {
+  /** Dataset search keyword (e.g. `fineweb`, `gsm8k`, `code`, `medical`). */
+  query?: string | null;
+  /** Organization or user namespace (e.g. `HuggingFaceFW`, `allenai`). */
+  author?: string | null;
+  /**
+   * Sort metric: `downloads`, `likes`, `lastModified`, or `trendingScore`.
+   *
+   * @default "downloads"
+   */
+  sort?: string;
+  /**
+   * Maximum datasets to return (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
+/** Search AI models on Hugging Face Hub. */
+export interface HuggingFaceModelsRequest {
+  /** Search keyword or model family (e.g. `llama`, `qwen`, `whisper`, `flux`). */
+  query?: string | null;
+  /** Task pipeline filter (e.g. `text-generation`, `feature-extraction`, `text-to-image`). */
+  pipeline_tag?: string | null;
+  /** Organization or user namespace (e.g. `meta-llama`, `Qwen`, `openai`). */
+  author?: string | null;
+  /**
+   * Sort metric: `downloads`, `likes`, `lastModified`, or `trendingScore`.
+   *
+   * @default "downloads"
+   */
+  sort?: string;
+  /**
+   * Maximum models to return (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
 /** Per-merchant offers for one Idealo product. */
 export interface IdealoOffersRequest {
   /**
@@ -8494,6 +8939,24 @@ export interface JalanRequest {
   hotel_no: string;
 }
 
+/** Search remote job listings on Jobicy. */
+export interface JobicyJobsRequest {
+  /** Skill or role keyword tag (e.g. `python`, `react`, `devops`, `marketing`). */
+  tag?: string | null;
+  /** Region slug (e.g. `usa`, `europe`, `uk`, `canada`, `apac`, `latam`, `anywhere`). */
+  geo?: string | null;
+  /** Industry slug (e.g. `dev`, `engineering`, `data-science`, `design`, `marketing`, `finance`). */
+  industry?: string | null;
+  /**
+   * Maximum remote jobs to return (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
 export interface KarrotSearchRequest {
   /** Search keywords. */
   query: string;
@@ -8629,6 +9092,38 @@ export interface KickLivestreamsRequest {
   limit?: number;
 }
 
+/** Search Kickstarter crowdfunding projects with funding totals, goals, and backer counts. */
+export interface KickstarterSearchRequest {
+  /** Optional keyword search (e.g. 'smartwatch', 'coffee', '3d printer'). */
+  query?: string | null;
+  /**
+   * Sort order: 'magic', 'popularity', 'newest', 'end_date', 'most_funded', or 'most_backed'.
+   *
+   * @default "magic"
+   */
+  sort?: string;
+  /** Optional campaign state: 'live' or 'successful'. */
+  state?: string | null;
+  /** Optional Kickstarter numeric category ID. */
+  category_id?: number | null;
+  /**
+   * Result page number (1-100).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Maximum campaigns to return per page (1-50).
+   *
+   * @default 12
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
 export interface KijijiSearchRequest {
   /** A www.kijiji.ca search URL. */
   url: string;
@@ -8638,6 +9133,32 @@ export interface KijijiSearchRequest {
    * @default 40
    * @minimum 1
    * @maximum 100
+   */
+  limit?: number;
+}
+
+/** Search Germany's #1 classifieds marketplace (Kleinanzeigen.de). */
+export interface KleinanzeigenSearchRequest {
+  /** Search keyword in German or English (e.g. `iphone`, `fahrrad`, `bmw`, `wohnung`). */
+  query: string;
+  /** Optional minimum price in EUR. */
+  min_price?: number | null;
+  /** Optional maximum price in EUR. */
+  max_price?: number | null;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+  /**
+   * Ads per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
    */
   limit?: number;
 }
@@ -9164,6 +9685,32 @@ export interface MeetupSearchRequest {
   limit?: number;
 }
 
+/** Search Middle East & Gulf jobs on Naukrigulf. */
+export interface NaukriGulfJobsRequest {
+  /** Job role or skill keywords (e.g. `python`, `finance manager`, `civil engineer`). */
+  keywords?: string | null;
+  /** Gulf city or country (e.g. `dubai`, `riyadh`, `abu dhabi`, `doha`, `uae`, `saudi arabia`). */
+  location?: string | null;
+  /** Optional years of experience filter (0-40). */
+  experience?: number | null;
+  /**
+   * Zero-based pagination offset.
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 20000
+   */
+  offset?: number;
+  /**
+   * Jobs per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
 /**
  * One Naukri posting in full.
  *
@@ -9382,6 +9929,26 @@ export interface NominatimSearchRequest {
    * @default 10
    * @minimum 1
    * @maximum 40
+   */
+  limit?: number;
+}
+
+/**
+ * Search European companies across Germany, France, Austria, Switzerland, Belgium, UK and more on
+ * North Data.
+ */
+export interface NorthDataSearchRequest {
+  /**
+   * Company name, city, or register number to search on North Data (e.g. 'SAP', 'Siemens', 'HRB
+   * 719915').
+   */
+  query: string;
+  /**
+   * Maximum company matches to return (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
    */
   limit?: number;
 }
@@ -9923,6 +10490,38 @@ export interface OpenAlexWorksRequest {
   page_size?: number;
 }
 
+/** Look up a single packaged food product by EAN/UPC barcode. */
+export interface OpenFoodFactsProductRequest {
+  /** EAN-13, EAN-8, or UPC barcode digits (e.g. `3017620422003`). */
+  barcode: string;
+}
+
+/** Search packaged food and beverage products on Open Food Facts. */
+export interface OpenFoodFactsSearchRequest {
+  /** Product keyword search (e.g. `nutella`, `oat milk`, `protein bar`). */
+  query?: string | null;
+  /** Optional category tag filter (e.g. `chocolates`, `beverages`, `cereals`). */
+  category?: string | null;
+  /** Optional brand name filter (e.g. `ferrero`, `nestle`, `danone`). */
+  brand?: string | null;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Products per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
 /** One OpenTable restaurant profile with menus and diner reviews. */
 export interface OpenTableRestaurantRequest {
   /** Restaurant slug after /r/ in an OpenTable link (e.g. 'carbone-new-york'). */
@@ -10010,6 +10609,53 @@ export interface OrcidSearchRequest {
    * @maximum 10000
    */
   start?: number;
+}
+
+/** Search Polish real estate listings for sale or rent on Otodom.pl. */
+export interface OtodomSearchRequest {
+  /**
+   * Polish city shortcut ('warszawa', 'krakow', 'wroclaw', 'gdansk', 'poznan', 'lodz', 'katowice')
+   * or Otodom voivodeship/city path (e.g. 'mazowieckie/warszawa').
+   *
+   * @default "warszawa"
+   */
+  location?: string;
+  /**
+   * Listing type: 'buy' (or 'sprzedaz') or 'rent' (or 'wynajem').
+   *
+   * @default "buy"
+   */
+  transaction?: string;
+  /**
+   * Property type: 'apartment', 'house', 'land', 'commercial', or 'room'.
+   *
+   * @default "apartment"
+   */
+  property_type?: string;
+  /**
+   * Result page number (1-100).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Maximum listings to return per page (1-72).
+   *
+   * @default 36
+   * @minimum 1
+   * @maximum 72
+   */
+  limit?: number;
+  /** Optional minimum price in PLN. */
+  price_min?: number | null;
+  /** Optional maximum price in PLN. */
+  price_max?: number | null;
+  /** Optional minimum area in square meters. */
+  area_min?: number | null;
+  /** Optional maximum area in square meters. */
+  area_max?: number | null;
 }
 
 /** Read full Packagist PHP package metadata, download totals, and GitHub stats. */
@@ -10522,6 +11168,46 @@ export interface RedfinSearchRequest {
   limit?: number;
 }
 
+/** Fetch complete details for one UK job posting on Reed.co.uk. */
+export interface ReedJobRequest {
+  /** Numeric Reed job ID (e.g. '57612163') or full reed.co.uk job URL. */
+  job_id_or_url: string;
+}
+
+/** Search UK job listings with salaries on Reed.co.uk. */
+export interface ReedJobsRequest {
+  /** Job title, skill, or keyword to search on Reed.co.uk (e.g. 'python', 'accountant', 'nurse'). */
+  query: string;
+  /** Optional UK city, county, or postcode (e.g. 'london', 'manchester', 'edinburgh'). */
+  location?: string | null;
+  /**
+   * Result page number (1-50).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+  /**
+   * Maximum jobs to return per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+  /** Optional minimum annual salary in GBP. */
+  salary_from?: number | null;
+  /** Optional maximum annual salary in GBP. */
+  salary_to?: number | null;
+  /**
+   * When true, filter for work-from-home / remote UK roles.
+   *
+   * @default false
+   */
+  remote?: boolean;
+}
+
 /** Search 10,000+ global universities by name, country, or domain. */
 export interface ReferenceUniversitiesRequest {
   /** University name substring (e.g. `Stanford`, `Oxford`). */
@@ -10532,6 +11218,26 @@ export interface ReferenceUniversitiesRequest {
   domain?: string | null;
   /**
    * Maximum results (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
+/** Search remote tech & startup jobs with USD salaries and tags on RemoteOK. */
+export interface RemoteOkJobsRequest {
+  /** Optional job title, skill, or company keyword. */
+  query?: string | null;
+  /** Optional RemoteOK skill tag (e.g. 'python', 'devops', 'react', 'ai', 'design'). */
+  tag?: string | null;
+  /** Optional company name substring filter. */
+  company?: string | null;
+  /** Optional minimum USD annual salary filter. */
+  min_salary?: number | null;
+  /**
+   * Maximum jobs to return (1-100).
    *
    * @default 25
    * @minimum 1
@@ -12645,6 +13351,43 @@ export interface StubHubSearchRequest {
   limit?: number;
 }
 
+/** Search Italy's #1 classifieds, cars & real estate marketplace (Subito.it). */
+export interface SubitoSearchRequest {
+  /** Search keywords (e.g. `iphone`, `fiat 500`, `vespa`, `appartamento`). */
+  query?: string | null;
+  /**
+   * Optional category (`cars`, `motorcycles`, `real_estate`, `phones`, `computers`, `electronics`,
+   * `furniture`, `bikes`, `jobs`) or numeric Subito category ID.
+   */
+  category?: string | null;
+  /**
+   * Listing type: `s` (for sale), `u` (for rent), `k` (wanted), `h` (rent wanted).
+   *
+   * @default "s"
+   */
+  ad_type?: string;
+  /** Optional minimum price in EUR. */
+  min_price?: number | null;
+  /** Optional maximum price in EUR. */
+  max_price?: number | null;
+  /**
+   * Zero-based pagination offset.
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 20000
+   */
+  offset?: number;
+  /**
+   * Ads per page (1-35).
+   *
+   * @default 30
+   * @minimum 1
+   * @maximum 35
+   */
+  limit?: number;
+}
+
 /** Discussion comments on a Substack post. */
 export interface SubstackCommentsRequest {
   /** Publication handle or custom domain. */
@@ -13185,6 +13928,26 @@ export interface TradeShowsSearchRequest {
   city?: string | null;
   /** Only fairs starting in this year */
   year?: number | null;
+}
+
+/** Fetch full football player profile, club, contract, and market value from Transfermarkt. */
+export interface TransfermarktPlayerRequest {
+  /** Numeric Transfermarkt player ID (e.g. '418560') or full transfermarkt.com player profile URL. */
+  player_id_or_url: string;
+}
+
+/** Search football players and market valuations on Transfermarkt. */
+export interface TransfermarktSearchRequest {
+  /** Player name to search on Transfermarkt (e.g. 'Haaland', 'Messi', 'Mbappe'). */
+  query: string;
+  /**
+   * Maximum player matches to return (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
 }
 
 /**
@@ -13957,6 +14720,61 @@ export interface UpworkJobsRequest {
   max_age_days?: number | null;
 }
 
+/** Search US licensed attorneys across official state bar registries (CA, FL, NY, TX, PA). */
+export interface UsAttorneysSearchRequest {
+  /** Two-letter US state code: CA, FL, NY, TX, PA, OH, NC, or CO. */
+  state: 'CA' | 'FL' | 'NY' | 'TX' | 'PA' | 'OH' | 'NC' | 'CO' | (string & {});
+  /** Attorney last name. */
+  last_name?: string | null;
+  /** Attorney first name. */
+  first_name?: string | null;
+  /** Practice city. */
+  city?: string | null;
+  /** Law firm or employer name (NY). */
+  firm?: string | null;
+  /** State bar / registration number. */
+  bar_number?: string | null;
+  /**
+   * Maximum attorneys to return (1-200).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 200
+   */
+  limit?: number;
+  /**
+   * Pagination offset (NY, FL, PA).
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 10000
+   */
+  offset?: number;
+}
+
+/** Search official US House financial disclosure filings and stock trade (PTR) reports. */
+export interface UsCongressDisclosuresRequest {
+  /** Filing year (2014-present). Defaults to the current calendar year. */
+  year?: number | null;
+  /** Optional member name substring filter (first or last name, case-insensitive). */
+  query?: string | null;
+  /** Optional 2-letter US state code (e.g. 'CA', 'TX') or full district code (e.g. 'CA11', 'MO04'). */
+  state?: string | null;
+  /**
+   * Optional filing type code: 'P' (Periodic Transaction Report / stock trades), 'O' (Annual), 'A'
+   * (Amendment), 'C' (Candidate), 'W'/'X' (Extension), 'T' (Termination).
+   */
+  filing_type?: string | null;
+  /**
+   * Maximum filings to return (1-250).
+   *
+   * @default 50
+   * @minimum 1
+   * @maximum 250
+   */
+  limit?: number;
+}
+
 /** Search US Secretary of State business entity registries (CO SOS, NY DOS). */
 export interface UsEntitiesSearchRequest {
   /**
@@ -14050,6 +14868,39 @@ export interface UsPermitsSearchRequest {
    * @maximum 100
    */
   limit?: number;
+}
+
+/**
+ * Search US licensed real estate agents and brokers across official state registries (NY, CO, CA,
+ * CT).
+ */
+export interface UsRealEstateAgentsSearchRequest {
+  /** Two-letter US state code: NY, CO, CA, CT, TX, DE, or PA. */
+  state: 'NY' | 'CO' | 'CA' | 'CT' | 'TX' | 'DE' | 'PA' | (string & {});
+  /** Licensee name or last name. */
+  name?: string | null;
+  /** Business or mailing city. */
+  city?: string | null;
+  /** Brokerage or company name (NY, CO, CT). */
+  brokerage?: string | null;
+  /** State real estate license number. */
+  license_number?: string | null;
+  /**
+   * Maximum licensees to return (1-200).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 200
+   */
+  limit?: number;
+  /**
+   * Pagination offset (NY, CO, CT).
+   *
+   * @default 0
+   * @minimum 0
+   * @maximum 10000
+   */
+  offset?: number;
 }
 
 /** Fetch US Treasury securities auction results (Bills, Notes, Bonds, TIPS, FRNs). */
@@ -14628,6 +15479,37 @@ export interface WebsiteContactsRequest {
   max_phones?: number;
 }
 
+/** Search startup jobs, salaries, equity, and company metadata on Wellfound. */
+export interface WellfoundJobsRequest {
+  /**
+   * Wellfound role name or slug (e.g. 'software-engineer', 'product-manager', 'data-scientist').
+   *
+   * @default "software-engineer"
+   */
+  role?: string;
+  /**
+   * Optional city or region name/slug (e.g. 'san-francisco', 'new-york', 'london'). Omit for
+   * remote/global listings.
+   */
+  location?: string | null;
+  /**
+   * Result page number (1-50).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+  /**
+   * Maximum jobs to return per page (1-100).
+   *
+   * @default 50
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+}
+
 /** Read a Wikipedia article summary, Wikidata QID, coordinates, and canonical URL. */
 export interface WikipediaArticleRequest {
   /** Wikipedia page title (e.g. 'Python (programming language)') or full wikipedia.org URL. */
@@ -14664,6 +15546,32 @@ export interface WikipediaSearchRequest {
    * @default 20
    * @minimum 1
    * @maximum 50
+   */
+  limit?: number;
+}
+
+/** Search or browse the official WordPress.org Plugin Directory. */
+export interface WordPressPluginsRequest {
+  /** Plugin search keyword (e.g. `woocommerce`, `seo`, `analytics`). */
+  query?: string | null;
+  /** Browse feed when `query`/`tag` omitted: `popular`, `featured`, `new`, `updated`, `top-rated`. */
+  browse?: string | null;
+  /** WordPress.org plugin tag slug (e.g. `ecommerce`, `ai`, `security`). */
+  tag?: string | null;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Plugins per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
    */
   limit?: number;
 }
@@ -14742,6 +15650,43 @@ export interface WorldBankIndicatorsRequest {
   limit?: number;
 }
 
+/** Search startup & tech job listings on Welcome to the Jungle. */
+export interface WttjJobsRequest {
+  /** Job title, skill, or company keyword (e.g. `python`, `product manager`, `data engineer`). */
+  query?: string | null;
+  /** Optional 2-letter ISO country code (e.g. `FR`, `US`, `GB`, `DE`, `ES`). */
+  country_code?: string | null;
+  /**
+   * Optional contract filter: `full_time`, `part_time`, `internship`, `apprenticeship`,
+   * `freelance`, `temporary`.
+   */
+  contract_type?: string | null;
+  /** Optional remote policy filter: `fulltime`, `partial`, `punctual`, `no`. */
+  remote?: string | null;
+  /**
+   * Index locale: `en`, `fr`, `es`, `cs`, or `sk`.
+   *
+   * @default "en"
+   */
+  language?: string;
+  /**
+   * 1-based page number.
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+  /**
+   * Jobs per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
 /** One page of a public account's tweets, newest first. */
 export interface XTweetsRequest {
   /** An X handle (`@NASA`), handle or profile URL. */
@@ -14762,6 +15707,62 @@ export interface XTweetsRequest {
 export interface XUserRequest {
   /** An X handle (`@NASA`), handle or profile URL. */
   handle: string;
+}
+
+/** Search German, Austrian, and Swiss job listings with salary estimates on Xing. */
+export interface XingJobsRequest {
+  /** Job title, skill, or keyword to search on Xing (e.g. 'python', 'devops', 'product manager'). */
+  keywords: string;
+  /** Optional DACH city or region (e.g. 'Berlin', 'München', 'Zürich', 'Wien'). */
+  location?: string | null;
+  /**
+   * Result page number (1-50).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 50
+   */
+  page?: number;
+  /**
+   * Maximum jobs to return per page (1-50).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 50
+   */
+  limit?: number;
+}
+
+/** Search Y Combinator startups by keyword, batch, industry, hiring status, and stage. */
+export interface YCombinatorCompaniesRequest {
+  /** Optional search keyword (e.g. 'ai', 'fintech', 'developer tools'). */
+  query?: string | null;
+  /** Optional YC batch filter (e.g. 'Fall 2026', 'Summer 2025', 'W24', 'S23'). */
+  batch?: string | null;
+  /** Optional YC industry facet (e.g. 'B2B', 'Fintech', 'Healthcare', 'Consumer'). */
+  industry?: string | null;
+  /** Filter to YC startups currently hiring (true/false). */
+  is_hiring?: boolean | null;
+  /** Filter to YC Top Companies (true/false). */
+  top_company?: boolean | null;
+  /** Optional company status ('Active', 'Public', 'Acquired', 'Inactive'). */
+  status?: string | null;
+  /**
+   * Result page number (1-100).
+   *
+   * @default 1
+   * @minimum 1
+   * @maximum 100
+   */
+  page?: number;
+  /**
+   * Maximum YC companies to return per page (1-100).
+   *
+   * @default 25
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
 }
 
 /** Fetch live stock quote and OHLCV chart history from Yahoo Finance. */
@@ -20462,6 +21463,1556 @@ export interface NaverBlogPost {
   author?: string | null;
   snippet?: string | null;
   thumbnail?: string | null;
+}
+
+/** Response of `POST /v1/clinicaltrials/search`. */
+export interface ClinicalTrialsSearchResponse {
+  search_parameters: ClinicalTrialsSearchResponseSearchParameters;
+  total_count?: number | null;
+  next_page_token?: string | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  studies: ClinicalTrialsSearchResponseStudiesItem[];
+}
+
+export interface ClinicalTrialsSearchResponseSearchParameters {
+  engine?: string | null;
+  condition?: string | null;
+  status?: string | null;
+  limit?: number | null;
+}
+
+export interface ClinicalTrialsSearchResponseStudiesItem {
+  nct_id?: string | null;
+  brief_title?: string | null;
+  official_title?: string | null;
+  status?: string | null;
+  start_date?: string | null;
+  primary_completion_date?: string | null;
+  completion_date?: string | null;
+  last_update_date?: string | null;
+  sponsor?: string | null;
+  sponsor_class?: string | null;
+  study_type?: string | null;
+  phases: Array<string | null>;
+  enrollment_count?: number | null;
+  enrollment_type?: string | null;
+  conditions: Array<string | null>;
+  interventions: ClinicalTrialsSearchResponseStudiesItemInterventionsItem[];
+  location_count?: number | null;
+  countries: Array<string | null>;
+  url?: string | null;
+}
+
+export interface ClinicalTrialsSearchResponseStudiesItemInterventionsItem {
+  type?: string | null;
+  name?: string | null;
+}
+
+/** Response of `POST /v1/clinicaltrials/study`. */
+export interface ClinicalTrialsStudyResponse {
+  search_parameters: ClinicalTrialsStudyResponseSearchParameters;
+  study: ClinicalTrialsStudyResponseStudy;
+}
+
+export interface ClinicalTrialsStudyResponseSearchParameters {
+  engine?: string | null;
+  nct_id?: string | null;
+}
+
+export interface ClinicalTrialsStudyResponseStudy {
+  nct_id?: string | null;
+  brief_title?: string | null;
+  official_title?: string | null;
+  status?: string | null;
+  start_date?: string | null;
+  primary_completion_date?: string | null;
+  completion_date?: string | null;
+  last_update_date?: string | null;
+  sponsor?: string | null;
+  sponsor_class?: string | null;
+  study_type?: string | null;
+  phases: Array<string | null>;
+  enrollment_count?: number | null;
+  enrollment_type?: string | null;
+  conditions: Array<string | null>;
+  interventions: ClinicalTrialsStudyResponseStudyInterventionsItem[];
+  location_count?: number | null;
+  countries: Array<string | null>;
+  url?: string | null;
+  brief_summary?: string | null;
+  eligibility_sex?: string | null;
+  minimum_age?: string | null;
+  maximum_age?: string | null;
+}
+
+export interface ClinicalTrialsStudyResponseStudyInterventionsItem {
+  type?: string | null;
+  name?: string | null;
+}
+
+/** Response of `POST /v1/cms_hospitals/search`. */
+export interface CmsHospitalsSearchResponse {
+  search_parameters: CmsHospitalsSearchResponseSearchParameters;
+  total_hospitals?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  hospitals: CmsHospitalsSearchResponseHospitalsItem[];
+}
+
+export interface CmsHospitalsSearchResponseSearchParameters {
+  engine?: string | null;
+  state?: string | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface CmsHospitalsSearchResponseHospitalsItem {
+  facility_id?: string | null;
+  name?: string | null;
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  zip_code?: string | null;
+  county?: string | null;
+  phone?: string | null;
+  hospital_type?: string | null;
+  ownership?: string | null;
+  emergency_services?: boolean | null;
+  birthing_friendly?: boolean | null;
+  overall_rating?: number | null;
+  mortality_better?: number | null;
+  mortality_worse?: number | null;
+  safety_better?: number | null;
+  safety_worse?: number | null;
+  readmission_better?: number | null;
+  readmission_worse?: number | null;
+  medicare_url?: string | null;
+}
+
+/** Response of `POST /v1/coinpaprika/tickers`. */
+export interface CoinPaprikaTickersResponse {
+  search_parameters: CoinPaprikaTickersResponseSearchParameters;
+  count?: number | null;
+  tickers: CoinPaprikaTickersResponseTickersItem[];
+}
+
+export interface CoinPaprikaTickersResponseSearchParameters {
+  engine?: string | null;
+  quotes?: string | null;
+  limit?: number | null;
+}
+
+export interface CoinPaprikaTickersResponseTickersItem {
+  id?: string | null;
+  name?: string | null;
+  symbol?: string | null;
+  rank?: number | null;
+  total_supply?: number | null;
+  max_supply?: number | null;
+  beta_value?: number | null;
+  first_data_at?: string | null;
+  last_updated?: string | null;
+  quote_currency?: string | null;
+  price?: number | null;
+  volume_24h?: number | null;
+  market_cap?: number | null;
+  percent_change_1h?: number | null;
+  percent_change_24h?: number | null;
+  percent_change_7d?: number | null;
+  percent_change_30d?: number | null;
+  ath_price?: number | null;
+  ath_date?: string | null;
+  percent_from_price_ath?: number | null;
+}
+
+/** Response of `POST /v1/coinpaprika/search`. */
+export interface CoinPaprikaSearchResponse {
+  search_parameters: CoinPaprikaSearchResponseSearchParameters;
+  count?: number | null;
+  coins: CoinPaprikaSearchResponseCoinsItem[];
+  exchanges: CoinPaprikaSearchResponseExchangesItem[];
+}
+
+export interface CoinPaprikaSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  limit?: number | null;
+}
+
+export interface CoinPaprikaSearchResponseCoinsItem {
+  id?: string | null;
+  name?: string | null;
+  symbol?: string | null;
+  rank?: number | null;
+  is_active?: boolean | null;
+  type?: string | null;
+}
+
+export interface CoinPaprikaSearchResponseExchangesItem {
+  id?: string | null;
+  name?: string | null;
+  rank?: number | null;
+}
+
+/** Response of `POST /v1/crossref/search`. */
+export interface CrossRefSearchResponse {
+  search_parameters: CrossRefSearchResponseSearchParameters;
+  total_results?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  works: CrossRefSearchResponseWorksItem[];
+}
+
+export interface CrossRefSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  work_type?: string | null;
+  from_year?: number | null;
+  sort?: string | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface CrossRefSearchResponseWorksItem {
+  doi?: string | null;
+  title?: string | null;
+  authors: Array<string | null>;
+  publisher?: string | null;
+  journal?: string | null;
+  work_type?: string | null;
+  published_year?: number | null;
+  cited_by_count?: number | null;
+  references_count?: number | null;
+  issn: Array<string | null>;
+  isbn: string[];
+  funders: Array<string | null>;
+  license_urls: Array<string | null>;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/crossref/doi`. */
+export interface CrossRefDoiResponse {
+  search_parameters: CrossRefDoiResponseSearchParameters;
+  work: CrossRefDoiResponseWork;
+}
+
+export interface CrossRefDoiResponseSearchParameters {
+  engine?: string | null;
+  doi?: string | null;
+}
+
+export interface CrossRefDoiResponseWork {
+  doi?: string | null;
+  title?: string | null;
+  authors: Array<string | null>;
+  publisher?: string | null;
+  journal?: string | null;
+  work_type?: string | null;
+  published_year?: number | null;
+  cited_by_count?: number | null;
+  references_count?: number | null;
+  issn: Array<string | null>;
+  isbn: string[];
+  funders: Array<string | null>;
+  license_urls: Array<string | null>;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/espn/scoreboard`. */
+export interface EspnScoreboardResponse {
+  search_parameters: EspnScoreboardResponseSearchParameters;
+  league_name?: string | null;
+  season?: number | null;
+  count?: number | null;
+  events: EspnScoreboardResponseEventsItem[];
+}
+
+export interface EspnScoreboardResponseSearchParameters {
+  engine?: string | null;
+  sport?: string | null;
+  league?: string | null;
+  limit?: number | null;
+}
+
+export interface EspnScoreboardResponseEventsItem {
+  event_id?: string | null;
+  name?: string | null;
+  short_name?: string | null;
+  date?: string | null;
+  status?: string | null;
+  state?: string | null;
+  completed?: boolean | null;
+  venue?: string | null;
+  attendance?: number | null;
+  competitors: EspnScoreboardResponseEventsItemCompetitorsItem[];
+  odds: EspnScoreboardResponseEventsItemOdds;
+}
+
+export interface EspnScoreboardResponseEventsItemCompetitorsItem {
+  id?: string | null;
+  name?: string | null;
+  abbreviation?: string | null;
+  home_away?: string | null;
+  score?: string | null;
+  winner?: boolean | null;
+  records: Array<string | null>;
+  linescores: string[];
+}
+
+export interface EspnScoreboardResponseEventsItemOdds {
+  details?: string | null;
+  over_under?: number | null;
+  provider?: string | null;
+}
+
+/** Response of `POST /v1/espn/standings`. */
+export interface EspnStandingsResponse {
+  search_parameters: EspnStandingsResponseSearchParameters;
+  league_name?: string | null;
+  count?: number | null;
+  groups: EspnStandingsResponseGroupsItem[];
+}
+
+export interface EspnStandingsResponseSearchParameters {
+  engine?: string | null;
+  sport?: string | null;
+  league?: string | null;
+}
+
+export interface EspnStandingsResponseGroupsItem {
+  group?: string | null;
+  entries: EspnStandingsResponseGroupsItemEntriesItem[];
+}
+
+export interface EspnStandingsResponseGroupsItemEntriesItem {
+  team_id?: string | null;
+  team_name?: string | null;
+  abbreviation?: string | null;
+  rank?: string | null;
+  wins?: string | null;
+  losses?: string | null;
+  ties?: string | null;
+  points?: string | null;
+  games_played?: string | null;
+  point_differential?: string | null;
+  record?: string | null;
+}
+
+/** Response of `POST /v1/espn/news`. */
+export interface EspnNewsResponse {
+  search_parameters: EspnNewsResponseSearchParameters;
+  count?: number | null;
+  articles: EspnNewsResponseArticlesItem[];
+}
+
+export interface EspnNewsResponseSearchParameters {
+  engine?: string | null;
+  sport?: string | null;
+  league?: string | null;
+  limit?: number | null;
+}
+
+export interface EspnNewsResponseArticlesItem {
+  id?: string | null;
+  headline?: string | null;
+  description?: string | null;
+  published?: string | null;
+  last_modified?: string | null;
+  byline?: string | null;
+  image_url?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/fdic/institutions`. */
+export interface FdicInstitutionsResponse {
+  search_parameters: FdicInstitutionsResponseSearchParameters;
+  total_institutions?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  institutions: FdicInstitutionsResponseInstitutionsItem[];
+}
+
+export interface FdicInstitutionsResponseSearchParameters {
+  engine?: string | null;
+  state?: string | null;
+  active_only?: boolean | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface FdicInstitutionsResponseInstitutionsItem {
+  cert?: number | null;
+  name?: string | null;
+  city?: string | null;
+  state?: string | null;
+  state_name?: string | null;
+  zip?: string | null;
+  active?: boolean | null;
+  assets_thousands_usd?: number | null;
+  deposits_thousands_usd?: number | null;
+  net_income_thousands_usd?: number | null;
+  roa?: number | null;
+  roe?: number | null;
+  domestic_offices?: number | null;
+  charter_class?: string | null;
+  regulator?: string | null;
+  website?: string | null;
+  established_date?: string | null;
+  updated_date?: string | null;
+  fdic_url?: string | null;
+}
+
+/** Response of `POST /v1/firefox_addons/search`. */
+export interface FirefoxAddonsSearchResponse {
+  search_parameters: FirefoxAddonsSearchResponseSearchParameters;
+  total_results?: number | null;
+  total_pages?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  addons: FirefoxAddonsSearchResponseAddonsItem[];
+}
+
+export interface FirefoxAddonsSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  addon_type?: string | null;
+  sort?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface FirefoxAddonsSearchResponseAddonsItem {
+  addon_id?: number | null;
+  slug?: string | null;
+  name?: string | null;
+  summary?: string | null;
+  addon_type?: string | null;
+  version?: string | null;
+  average_daily_users?: number | null;
+  weekly_downloads?: number | null;
+  rating_average?: number | null;
+  rating_count?: number | null;
+  authors: FirefoxAddonsSearchResponseAddonsItemAuthorsItem[];
+  categories: Array<string | null>;
+  homepage_url?: string | null;
+  support_url?: string | null;
+  is_recommended?: boolean | null;
+  created_at?: string | null;
+  last_updated?: string | null;
+  url?: string | null;
+}
+
+export interface FirefoxAddonsSearchResponseAddonsItemAuthorsItem {
+  name?: string | null;
+  username?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/fotocasa/search`. */
+export interface FotocasaSearchResponse {
+  search_parameters: FotocasaSearchResponseSearchParameters;
+  total_results?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  properties: FotocasaSearchResponsePropertiesItem[];
+}
+
+export interface FotocasaSearchResponseSearchParameters {
+  engine?: string | null;
+  location?: string | null;
+  operation?: string | null;
+  property_type?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface FotocasaSearchResponsePropertiesItem {
+  property_id?: number | null;
+  price_eur?: number | null;
+  surface_sqm?: number | null;
+  rooms?: number | null;
+  bathrooms?: number | null;
+  floor?: number | null;
+  has_elevator?: boolean | null;
+  has_air_conditioner?: boolean | null;
+  province?: string | null;
+  city?: string | null;
+  district?: string | null;
+  neighborhood?: string | null;
+  zip_code?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  agency_name?: string | null;
+  agency_phone?: string | null;
+  is_new_construction?: boolean | null;
+  published_at?: string | null;
+  description?: string | null;
+  photos: Array<string | null>;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/geckoterminal/trending`. */
+export interface GeckoTerminalTrendingResponse {
+  search_parameters: GeckoTerminalTrendingResponseSearchParameters;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  pools: GeckoTerminalTrendingResponsePoolsItem[];
+}
+
+export interface GeckoTerminalTrendingResponseSearchParameters {
+  engine?: string | null;
+  network?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface GeckoTerminalTrendingResponsePoolsItem {
+  pool_id?: string | null;
+  network?: string | null;
+  dex?: string | null;
+  address?: string | null;
+  name?: string | null;
+  base_token_id?: string | null;
+  quote_token_id?: string | null;
+  base_token_price_usd?: number | null;
+  quote_token_price_usd?: number | null;
+  fdv_usd?: number | null;
+  market_cap_usd?: number | null;
+  reserve_usd?: number | null;
+  volume_24h_usd?: number | null;
+  volume_1h_usd?: number | null;
+  price_change_1h_pct?: number | null;
+  price_change_6h_pct?: number | null;
+  price_change_24h_pct?: number | null;
+  txns_24h_buys?: number | null;
+  txns_24h_sells?: number | null;
+  pool_created_at?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/geckoterminal/search`. */
+export interface GeckoTerminalSearchResponse {
+  search_parameters: GeckoTerminalSearchResponseSearchParameters;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  pools: GeckoTerminalSearchResponsePoolsItem[];
+}
+
+export interface GeckoTerminalSearchResponseSearchParameters {
+  engine?: string | null;
+  network?: string | null;
+  query?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface GeckoTerminalSearchResponsePoolsItem {
+  pool_id?: string | null;
+  network?: string | null;
+  dex?: string | null;
+  address?: string | null;
+  name?: string | null;
+  base_token_id?: string | null;
+  quote_token_id?: string | null;
+  base_token_price_usd?: number | null;
+  quote_token_price_usd?: number | null;
+  fdv_usd?: number | null;
+  market_cap_usd?: number | null;
+  reserve_usd?: number | null;
+  volume_24h_usd?: number | null;
+  volume_1h_usd?: number | null;
+  price_change_1h_pct?: number | null;
+  price_change_6h_pct?: number | null;
+  price_change_24h_pct?: number | null;
+  txns_24h_buys?: number | null;
+  txns_24h_sells?: number | null;
+  pool_created_at?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/himalayas/jobs`. */
+export interface HimalayasJobsResponse {
+  search_parameters: HimalayasJobsResponseSearchParameters;
+  total_jobs?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  jobs: HimalayasJobsResponseJobsItem[];
+}
+
+export interface HimalayasJobsResponseSearchParameters {
+  engine?: string | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface HimalayasJobsResponseJobsItem {
+  guid?: string | null;
+  title?: string | null;
+  company_name?: string | null;
+  company_slug?: string | null;
+  company_logo?: string | null;
+  employment_type?: string | null;
+  seniority: Array<string | null>;
+  categories: Array<string | null>;
+  parent_categories: Array<string | null>;
+  location_restrictions: Array<string | null>;
+  timezone_restrictions: Array<number | null>;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  salary_currency?: string | null;
+  salary_period?: string | null;
+  published_at?: string | null;
+  expires_at?: string | null;
+  excerpt?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/hiring_cafe/jobs`. */
+export interface HiringCafeJobsResponse {
+  search_parameters: HiringCafeJobsResponseSearchParameters;
+  source_url?: string | null;
+  total_jobs?: number | null;
+  total_companies?: number | null;
+  count?: number | null;
+  jobs: HiringCafeJobsResponseJobsItem[];
+}
+
+export interface HiringCafeJobsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  limit?: number | null;
+}
+
+export interface HiringCafeJobsResponseJobsItem {
+  job_id?: string | null;
+  title?: string | null;
+  ats_source?: string | null;
+  apply_host?: string | null;
+  apply_url?: string | null;
+  location?: string | null;
+  workplace_type?: string | null;
+  seniority_level?: string | null;
+  commitment: Array<string | null>;
+  salary_min_yearly?: number | null;
+  salary_max_yearly?: number | null;
+  salary_currency?: string | null;
+  published_at?: string | null;
+  company_name?: string | null;
+  company_website?: string | null;
+  company_tagline?: string | null;
+  company_hq_country?: string | null;
+  company_employees?: number | null;
+  company_year_founded?: number | null;
+  company_industries: Array<string | null>;
+  company_latest_funding?: string | null;
+  company_latest_funding_type?: string | null;
+  company_investors: Array<string | null>;
+}
+
+/** Response of `POST /v1/huggingface/models`. */
+export interface HuggingFaceModelsResponse {
+  search_parameters: HuggingFaceModelsResponseSearchParameters;
+  count?: number | null;
+  models: HuggingFaceModelsResponseModelsItem[];
+}
+
+export interface HuggingFaceModelsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  pipeline_tag?: string | null;
+  sort?: string | null;
+  limit?: number | null;
+}
+
+export interface HuggingFaceModelsResponseModelsItem {
+  model_id?: string | null;
+  author?: string | null;
+  pipeline_tag?: string | null;
+  library_name?: string | null;
+  downloads?: number | null;
+  likes?: number | null;
+  trending_score?: number | null;
+  private?: boolean | null;
+  gated?: string | null;
+  tags: Array<string | null>;
+  created_at?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/huggingface/datasets`. */
+export interface HuggingFaceDatasetsResponse {
+  search_parameters: HuggingFaceDatasetsResponseSearchParameters;
+  count?: number | null;
+  datasets: HuggingFaceDatasetsResponseDatasetsItem[];
+}
+
+export interface HuggingFaceDatasetsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  sort?: string | null;
+  limit?: number | null;
+}
+
+export interface HuggingFaceDatasetsResponseDatasetsItem {
+  dataset_id?: string | null;
+  author?: string | null;
+  downloads?: number | null;
+  likes?: number | null;
+  trending_score?: number | null;
+  private?: boolean | null;
+  gated?: boolean | null;
+  tags: Array<string | null>;
+  created_at?: string | null;
+  last_modified?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/jobicy/jobs`. */
+export interface JobicyJobsResponse {
+  search_parameters: JobicyJobsResponseSearchParameters;
+  total_jobs?: number | null;
+  count?: number | null;
+  jobs: JobicyJobsResponseJobsItem[];
+}
+
+export interface JobicyJobsResponseSearchParameters {
+  engine?: string | null;
+  tag?: string | null;
+  geo?: string | null;
+  limit?: number | null;
+}
+
+export interface JobicyJobsResponseJobsItem {
+  job_id?: number | null;
+  title?: string | null;
+  company_name?: string | null;
+  company_logo?: string | null;
+  geo?: string | null;
+  industry: Array<string | null>;
+  job_type: Array<string | null>;
+  level?: string | null;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  salary_currency?: string | null;
+  salary_period?: string | null;
+  published_at?: string | null;
+  expires_at?: string | null;
+  excerpt?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/kickstarter/search`. */
+export interface KickstarterSearchResponse {
+  search_parameters: KickstarterSearchResponseSearchParameters;
+  total_hits?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  projects: KickstarterSearchResponseProjectsItem[];
+}
+
+export interface KickstarterSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  sort?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface KickstarterSearchResponseProjectsItem {
+  project_id?: number | null;
+  name?: string | null;
+  blurb?: string | null;
+  state?: string | null;
+  goal?: number | null;
+  pledged?: number | null;
+  currency?: string | null;
+  usd_pledged?: number | null;
+  percent_funded?: number | null;
+  backers_count?: number | null;
+  staff_pick?: boolean | null;
+  spotlight?: boolean | null;
+  category?: string | null;
+  parent_category?: string | null;
+  creator_name?: string | null;
+  location?: string | null;
+  country?: string | null;
+  launched_at?: string | null;
+  deadline?: string | null;
+  image_url?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/kleinanzeigen/search`. */
+export interface KleinanzeigenSearchResponse {
+  search_parameters: KleinanzeigenSearchResponseSearchParameters;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  ads: KleinanzeigenSearchResponseAdsItem[];
+}
+
+export interface KleinanzeigenSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  min_price?: number | null;
+  max_price?: number | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface KleinanzeigenSearchResponseAdsItem {
+  ad_id?: string | null;
+  title?: string | null;
+  price_eur?: number | null;
+  price_text?: string | null;
+  negotiable?: boolean | null;
+  shipping_available?: boolean | null;
+  postal_code?: string | null;
+  city?: string | null;
+  location?: string | null;
+  posted_at?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/naukrigulf/jobs`. */
+export interface NaukriGulfJobsResponse {
+  search_parameters: NaukriGulfJobsResponseSearchParameters;
+  total_jobs?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  jobs: NaukriGulfJobsResponseJobsItem[];
+}
+
+export interface NaukriGulfJobsResponseSearchParameters {
+  engine?: string | null;
+  keywords?: string | null;
+  location?: string | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface NaukriGulfJobsResponseJobsItem {
+  job_id?: string | null;
+  title?: string | null;
+  company_name?: string | null;
+  company_id?: string | null;
+  company_logo?: string | null;
+  location?: string | null;
+  experience_min_years?: number | null;
+  experience_max_years?: number | null;
+  vacancies?: number | null;
+  is_top_employer?: boolean | null;
+  is_featured_employer?: boolean | null;
+  is_premium?: boolean | null;
+  description_snippet?: string | null;
+  keywords?: string | null;
+  posted_at?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/northdata/search`. */
+export interface NorthDataSearchResponse {
+  search_parameters: NorthDataSearchResponseSearchParameters;
+  count?: number | null;
+  companies: NorthDataSearchResponseCompaniesItem[];
+}
+
+export interface NorthDataSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  limit?: number | null;
+}
+
+export interface NorthDataSearchResponseCompaniesItem {
+  name?: string | null;
+  display_title?: string | null;
+  location?: string | null;
+  register_id?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/openfoodfacts/search`. */
+export interface OpenFoodFactsSearchResponse {
+  search_parameters: OpenFoodFactsSearchResponseSearchParameters;
+  total_results?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  products: OpenFoodFactsSearchResponseProductsItem[];
+}
+
+export interface OpenFoodFactsSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface OpenFoodFactsSearchResponseProductsItem {
+  barcode?: string | null;
+  name?: string | null;
+  brands?: string | null;
+  quantity?: string | null;
+  countries?: string | null;
+  stores?: string | null;
+  packaging?: string | null;
+  nutriscore_grade?: string | null;
+  nova_group?: number | null;
+  ecoscore_grade?: string | null;
+  categories: Array<string | null>;
+  allergens: Array<string | null>;
+  ingredients_text?: string | null;
+  nutrition_per_100g: OpenFoodFactsSearchResponseProductsItemNutritionPer100g;
+  image_url?: string | null;
+  url?: string | null;
+}
+
+export interface OpenFoodFactsSearchResponseProductsItemNutritionPer100g {
+  energy_kcal?: number | null;
+  fat_g?: number | null;
+  saturated_fat_g?: number | null;
+  carbohydrates_g?: number | null;
+  sugars_g?: number | null;
+  fiber_g?: number | null;
+  proteins_g?: number | null;
+  salt_g?: number | null;
+}
+
+/** Response of `POST /v1/openfoodfacts/product`. */
+export interface OpenFoodFactsProductResponse {
+  search_parameters: OpenFoodFactsProductResponseSearchParameters;
+  product: OpenFoodFactsProductResponseProduct;
+}
+
+export interface OpenFoodFactsProductResponseSearchParameters {
+  engine?: string | null;
+  barcode?: string | null;
+}
+
+export interface OpenFoodFactsProductResponseProduct {
+  barcode?: string | null;
+  name?: string | null;
+  brands?: string | null;
+  quantity?: string | null;
+  countries?: string | null;
+  stores?: string | null;
+  packaging?: string | null;
+  nutriscore_grade?: string | null;
+  nova_group?: number | null;
+  ecoscore_grade?: string | null;
+  categories: Array<string | null>;
+  allergens: Array<string | null>;
+  ingredients_text?: string | null;
+  nutrition_per_100g: OpenFoodFactsProductResponseProductNutritionPer100g;
+  image_url?: string | null;
+  url?: string | null;
+}
+
+export interface OpenFoodFactsProductResponseProductNutritionPer100g {
+  energy_kcal?: number | null;
+  fat_g?: number | null;
+  saturated_fat_g?: number | null;
+  carbohydrates_g?: number | null;
+  sugars_g?: number | null;
+  fiber_g?: number | null;
+  proteins_g?: number | null;
+  salt_g?: number | null;
+}
+
+/** Response of `POST /v1/otodom/search`. */
+export interface OtodomSearchResponse {
+  search_parameters: OtodomSearchResponseSearchParameters;
+  source_url?: string | null;
+  total_items?: number | null;
+  total_pages?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  listings: OtodomSearchResponseListingsItem[];
+}
+
+export interface OtodomSearchResponseSearchParameters {
+  engine?: string | null;
+  transaction?: string | null;
+  property_type?: string | null;
+  location?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface OtodomSearchResponseListingsItem {
+  listing_id?: number | null;
+  title?: string | null;
+  estate?: string | null;
+  transaction?: string | null;
+  price?: number | null;
+  currency?: string | null;
+  price_per_sqm?: number | null;
+  area_sqm?: number | null;
+  rooms?: string | null;
+  floor?: string | null;
+  street?: string | null;
+  district?: string | null;
+  city?: string | null;
+  voivodeship?: string | null;
+  agency_name?: string | null;
+  is_private_owner?: boolean | null;
+  is_promoted?: boolean | null;
+  date_created?: string | null;
+  images: Array<string | null>;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/reed/jobs`. */
+export interface ReedJobsResponse {
+  search_parameters: ReedJobsResponseSearchParameters;
+  source_url?: string | null;
+  total_jobs?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  jobs: ReedJobsResponseJobsItem[];
+}
+
+export interface ReedJobsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  location?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface ReedJobsResponseJobsItem {
+  job_id?: number | null;
+  title?: string | null;
+  employer_name?: string | null;
+  employer_id?: number | null;
+  location?: string | null;
+  county?: string | null;
+  salary_description?: string | null;
+  salary_from?: number | null;
+  salary_to?: number | null;
+  full_time?: boolean | null;
+  part_time?: boolean | null;
+  working_option?: string | null;
+  easy_apply?: boolean | null;
+  uk_only?: boolean | null;
+  date_created?: string | null;
+  date_updated?: string | null;
+  expiry_date?: string | null;
+  snippet?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/reed/job`. */
+export interface ReedJobResponse {
+  search_parameters: ReedJobResponseSearchParameters;
+  job: ReedJobResponseJob;
+}
+
+export interface ReedJobResponseSearchParameters {
+  engine?: string | null;
+  job_id?: string | null;
+}
+
+export interface ReedJobResponseJob {
+  job_id?: number | null;
+  title?: string | null;
+  employer_name?: string | null;
+  employer_id?: number | null;
+  location?: string | null;
+  region?: string | null;
+  county?: string | null;
+  postcode?: string | null;
+  country?: string | null;
+  remote?: boolean | null;
+  working_option?: string | null;
+  salary_display?: string | null;
+  salary_from?: number | null;
+  salary_to?: number | null;
+  salary_from_per_annum?: number | null;
+  salary_to_per_annum?: number | null;
+  contract_type?: string | null;
+  full_time?: boolean | null;
+  part_time?: boolean | null;
+  permanent?: boolean | null;
+  contract?: boolean | null;
+  temp?: boolean | null;
+  easy_apply?: boolean | null;
+  sponsorship_requirement?: string | null;
+  sector?: string | null;
+  parent_sector?: string | null;
+  breadcrumbs: Array<string | null>;
+  created_date?: string | null;
+  updated_date?: string | null;
+  expiry_date?: string | null;
+  is_live?: boolean | null;
+  description?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/remoteok/jobs`. */
+export interface RemoteOkJobsResponse {
+  search_parameters: RemoteOkJobsResponseSearchParameters;
+  total_matched?: number | null;
+  count?: number | null;
+  jobs: RemoteOkJobsResponseJobsItem[];
+}
+
+export interface RemoteOkJobsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  limit?: number | null;
+}
+
+export interface RemoteOkJobsResponseJobsItem {
+  job_id?: string | null;
+  title?: string | null;
+  company_name?: string | null;
+  company_logo?: string | null;
+  location?: string | null;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  tags: Array<string | null>;
+  verified?: boolean | null;
+  posted_at?: string | null;
+  url?: string | null;
+  apply_url?: string | null;
+  description_snippet?: string | null;
+}
+
+/** Response of `POST /v1/subito/search`. */
+export interface SubitoSearchResponse {
+  search_parameters: SubitoSearchResponseSearchParameters;
+  total_results?: number | null;
+  offset?: number | null;
+  next_offset?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  ads: SubitoSearchResponseAdsItem[];
+}
+
+export interface SubitoSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  category?: string | null;
+  ad_type?: string | null;
+  offset?: number | null;
+  limit?: number | null;
+}
+
+export interface SubitoSearchResponseAdsItem {
+  ad_id?: string | null;
+  title?: string | null;
+  price_eur?: number | null;
+  category?: string | null;
+  category_id?: string | null;
+  condition?: string | null;
+  shippable?: boolean | null;
+  region?: string | null;
+  province?: string | null;
+  town?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  seller_name?: string | null;
+  is_company?: boolean | null;
+  published_at?: string | null;
+  description?: string | null;
+  images: Array<string | null>;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/transfermarkt/search`. */
+export interface TransfermarktSearchResponse {
+  search_parameters: TransfermarktSearchResponseSearchParameters;
+  total_hits?: number | null;
+  count?: number | null;
+  players: TransfermarktSearchResponsePlayersItem[];
+}
+
+export interface TransfermarktSearchResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  limit?: number | null;
+}
+
+export interface TransfermarktSearchResponsePlayersItem {
+  player_id?: string | null;
+  name?: string | null;
+  position?: string | null;
+  club?: string | null;
+  club_id?: string | null;
+  age?: number | null;
+  nationalities: Array<string | null>;
+  market_value?: string | null;
+  agent?: string | null;
+  portrait_url?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/transfermarkt/player`. */
+export interface TransfermarktPlayerResponse {
+  search_parameters: TransfermarktPlayerResponseSearchParameters;
+  player: TransfermarktPlayerResponsePlayer;
+}
+
+export interface TransfermarktPlayerResponseSearchParameters {
+  engine?: string | null;
+  player_id?: string | null;
+}
+
+export interface TransfermarktPlayerResponsePlayer {
+  player_id?: string | null;
+  name?: string | null;
+  full_name?: string | null;
+  shirt_number?: string | null;
+  market_value?: string | null;
+  date_of_birth_age?: string | null;
+  age?: number | null;
+  place_of_birth?: string | null;
+  height?: string | null;
+  citizenship: Array<string | null>;
+  position?: string | null;
+  foot?: string | null;
+  agent?: string | null;
+  current_club?: string | null;
+  joined?: string | null;
+  contract_expires?: string | null;
+  outfitter?: string | null;
+  portrait_url?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/us_congress/disclosures`. */
+export interface UsCongressDisclosuresResponse {
+  search_parameters: UsCongressDisclosuresResponseSearchParameters;
+  total_matched?: number | null;
+  count?: number | null;
+  disclosures: UsCongressDisclosuresResponseDisclosuresItem[];
+}
+
+export interface UsCongressDisclosuresResponseSearchParameters {
+  engine?: string | null;
+  year?: number | null;
+  state?: string | null;
+  filing_type?: string | null;
+  limit?: number | null;
+}
+
+export interface UsCongressDisclosuresResponseDisclosuresItem {
+  doc_id?: string | null;
+  member_name?: string | null;
+  prefix?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  filing_type?: string | null;
+  filing_type_label?: string | null;
+  state?: string | null;
+  district?: string | null;
+  state_district?: string | null;
+  year?: number | null;
+  filing_date?: string | null;
+  pdf_url?: string | null;
+}
+
+/** Response of `POST /v1/wellfound/jobs`. */
+export interface WellfoundJobsResponse {
+  search_parameters: WellfoundJobsResponseSearchParameters;
+  source_url?: string | null;
+  total_jobs?: number | null;
+  total_startups?: number | null;
+  page?: number | null;
+  page_count?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  jobs: WellfoundJobsResponseJobsItem[];
+}
+
+export interface WellfoundJobsResponseSearchParameters {
+  engine?: string | null;
+  role?: string | null;
+  location?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface WellfoundJobsResponseJobsItem {
+  job_id?: string | null;
+  title?: string | null;
+  primary_role?: string | null;
+  compensation?: string | null;
+  job_type?: string | null;
+  remote?: boolean | null;
+  remote_kind?: string | null;
+  locations: Array<string | null>;
+  accepted_remote_locations: string[];
+  years_experience_min?: number | null;
+  years_experience_max?: number | null;
+  ats_source?: string | null;
+  posted_at?: string | null;
+  url?: string | null;
+  company_id?: string | null;
+  company_name?: string | null;
+  company_slug?: string | null;
+  company_url?: string | null;
+  company_size?: string | null;
+  company_high_concept?: string | null;
+  company_logo_url?: string | null;
+  company_badges: Array<string | null>;
+}
+
+/** Response of `POST /v1/wordpress/plugins`. */
+export interface WordPressPluginsResponse {
+  search_parameters: WordPressPluginsResponseSearchParameters;
+  total_results?: number | null;
+  total_pages?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  plugins: WordPressPluginsResponsePluginsItem[];
+}
+
+export interface WordPressPluginsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface WordPressPluginsResponsePluginsItem {
+  slug?: string | null;
+  name?: string | null;
+  version?: string | null;
+  author?: string | null;
+  author_profile?: string | null;
+  homepage?: string | null;
+  active_installs?: number | null;
+  downloaded?: number | null;
+  rating_percent?: number | null;
+  rating_stars?: number | null;
+  num_ratings?: number | null;
+  support_threads?: number | null;
+  support_threads_resolved?: number | null;
+  requires_wp?: string | null;
+  tested_wp?: string | null;
+  requires_php?: string | null;
+  added?: string | null;
+  last_updated?: string | null;
+  short_description?: string | null;
+  tags: Array<string | null>;
+  download_link?: string | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/wttj/jobs`. */
+export interface WttjJobsResponse {
+  search_parameters: WttjJobsResponseSearchParameters;
+  total_jobs?: number | null;
+  total_pages?: number | null;
+  page?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  jobs: WttjJobsResponseJobsItem[];
+}
+
+export interface WttjJobsResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  country_code?: string | null;
+  language?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface WttjJobsResponseJobsItem {
+  job_id?: string | null;
+  title?: string | null;
+  slug?: string | null;
+  company_name?: string | null;
+  company_slug?: string | null;
+  company_employees?: number | null;
+  company_creation_year?: number | null;
+  company_summary?: string | null;
+  company_logo?: string | null;
+  contract_type?: string | null;
+  remote?: string | null;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  salary_currency?: string | null;
+  salary_period?: string | null;
+  experience_min_years?: number | null;
+  education_level?: string | null;
+  language?: string | null;
+  offices: WttjJobsResponseJobsItemOfficesItem[];
+  sectors: Array<string | null>;
+  summary?: string | null;
+  published_at?: string | null;
+  url?: string | null;
+}
+
+export interface WttjJobsResponseJobsItemOfficesItem {
+  city?: string | null;
+  state?: string | null;
+  country?: string | null;
+  country_code?: string | null;
+}
+
+/** Response of `POST /v1/xing/jobs`. */
+export interface XingJobsResponse {
+  search_parameters: XingJobsResponseSearchParameters;
+  source_url?: string | null;
+  page?: number | null;
+  count?: number | null;
+  jobs: XingJobsResponseJobsItem[];
+}
+
+export interface XingJobsResponseSearchParameters {
+  engine?: string | null;
+  keywords?: string | null;
+  location?: string | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface XingJobsResponseJobsItem {
+  job_id?: string | null;
+  slug?: string | null;
+  title?: string | null;
+  company_name?: string | null;
+  company_logo?: string | null;
+  city?: string | null;
+  locations: Array<string | null>;
+  employment_type?: string | null;
+  salary_currency?: string | null;
+  salary_min?: number | null;
+  salary_max?: number | null;
+  salary_median?: number | null;
+  refreshed_at?: string | null;
+  active_until?: string | null;
+  top_job?: boolean | null;
+  url?: string | null;
+}
+
+/** Response of `POST /v1/ycombinator/companies`. */
+export interface YCombinatorCompaniesResponse {
+  search_parameters: YCombinatorCompaniesResponseSearchParameters;
+  total_companies?: number | null;
+  page?: number | null;
+  total_pages?: number | null;
+  has_more?: boolean | null;
+  count?: number | null;
+  companies: YCombinatorCompaniesResponseCompaniesItem[];
+}
+
+export interface YCombinatorCompaniesResponseSearchParameters {
+  engine?: string | null;
+  query?: string | null;
+  is_hiring?: boolean | null;
+  page?: number | null;
+  limit?: number | null;
+}
+
+export interface YCombinatorCompaniesResponseCompaniesItem {
+  id?: number | null;
+  name?: string | null;
+  slug?: string | null;
+  url?: string | null;
+  website?: string | null;
+  one_liner?: string | null;
+  long_description?: string | null;
+  batch?: string | null;
+  status?: string | null;
+  stage?: string | null;
+  industry?: string | null;
+  subindustry?: string | null;
+  industries: Array<string | null>;
+  tags: Array<string | null>;
+  team_size?: number | null;
+  locations?: string | null;
+  regions: Array<string | null>;
+  is_hiring?: boolean | null;
+  top_company?: boolean | null;
+  nonprofit?: boolean | null;
+  logo_url?: string | null;
+}
+
+/** Response of `POST /v1/us_attorneys/search`. */
+export interface UsAttorneysSearchResponse {
+  search_parameters: UsAttorneysSearchResponseSearchParameters;
+  state?: string | null;
+  supported_states: Array<string | null>;
+  count?: number | null;
+  attorneys: UsAttorneysSearchResponseAttorneysItem[];
+}
+
+export interface UsAttorneysSearchResponseSearchParameters {
+  engine?: string | null;
+  state?: string | null;
+  last_name?: string | null;
+  limit?: number | null;
+}
+
+export interface UsAttorneysSearchResponseAttorneysItem {
+  state_registry?: string | null;
+  bar_number?: string | null;
+  name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  status?: string | null;
+  firm?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postal_code?: string | null;
+  phone?: string | null;
+  year_admitted?: string | null;
+  law_school?: string | null;
+}
+
+/** Response of `POST /v1/us_real_estate_agents/search`. */
+export interface UsRealEstateAgentsSearchResponse {
+  search_parameters: UsRealEstateAgentsSearchResponseSearchParameters;
+  state?: string | null;
+  supported_states: Array<string | null>;
+  count?: number | null;
+  agents: UsRealEstateAgentsSearchResponseAgentsItem[];
+}
+
+export interface UsRealEstateAgentsSearchResponseSearchParameters {
+  engine?: string | null;
+  state?: string | null;
+  name?: string | null;
+  limit?: number | null;
+}
+
+export interface UsRealEstateAgentsSearchResponseAgentsItem {
+  state_registry?: string | null;
+  license_number?: string | null;
+  license_type?: string | null;
+  status?: string | null;
+  name?: string | null;
+  brokerage?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postal_code?: string | null;
+  expiration_date?: string | null;
 }
 
 /** Response of `POST /v1/naver/blog`. */

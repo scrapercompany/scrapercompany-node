@@ -64,6 +64,61 @@ export class Draftkings {
   }
 }
 
+/** ESPN Sports: https://scrapercompany.com/apis */
+export class Espn {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Fetch live or scheduled scores and match results from ESPN (ATP/WTA Tennis, NBA, NFL, EPL, UCL
+   * & more).
+   *
+   * Fetch ESPN scoreboard events, competitors, scores, linescores, and betting odds for any
+   * supported league.
+   *
+   * Credits: 2 per scoreboard request (empty scoreboards and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/espn-scoreboard
+   */
+  scoreboard(
+    params: T.EspnScoreboardRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.EspnScoreboardResponse>> {
+    return this.client.request<T.EspnScoreboardResponse>('POST', '/v1/espn/scoreboard', { body: params }, options);
+  }
+
+  /**
+   * Fetch league standings tables from ESPN (NBA, NFL, MLB, NHL, EPL, La Liga, MLS & more).
+   *
+   * Fetch conference/division standings, records, points, and differentials from ESPN.
+   *
+   * Credits: 2 per standings request (empty standings and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/espn-standings
+   */
+  standings(
+    params: T.EspnStandingsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.EspnStandingsResponse>> {
+    return this.client.request<T.EspnStandingsResponse>('POST', '/v1/espn/standings', { body: params }, options);
+  }
+
+  /**
+   * Fetch latest sports news headlines and articles from ESPN for any league.
+   *
+   * Fetch latest ESPN news headlines, summaries, publish timestamps, and URLs for a league.
+   *
+   * Credits: 2 per news page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/espn-news
+   */
+  news(
+    params: T.EspnNewsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.EspnNewsResponse>> {
+    return this.client.request<T.EspnNewsResponse>('POST', '/v1/espn/news', { body: params }, options);
+  }
+}
+
 /** Events: https://scrapercompany.com/apis */
 export class Events {
   constructor(private readonly client: Transport) {}
@@ -558,5 +613,44 @@ export class Odds {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/odds/compare', { body: params ?? {} }, options);
+  }
+}
+
+/** Transfermarkt: https://scrapercompany.com/apis */
+export class Transfermarkt {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search football players and market valuations on Transfermarkt.
+   *
+   * Search football players on Transfermarkt by name, returning clubs, ages, positions, and market
+   * values.
+   *
+   * Credits: 2 per search (empty results and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/transfermarkt-search
+   */
+  search(
+    params: T.TransfermarktSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.TransfermarktSearchResponse>> {
+    return this.client.request<T.TransfermarktSearchResponse>('POST', '/v1/transfermarkt/search', { body: params }, options);
+  }
+
+  /**
+   * Fetch a football player's full profile and market value on Transfermarkt.
+   *
+   * Fetch player bio, club, contract expiry, agent, nationality, and market valuation from
+   * Transfermarkt.
+   *
+   * Credits: 2 per player profile (unknown players and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/transfermarkt-player
+   */
+  player(
+    params: T.TransfermarktPlayerRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.TransfermarktPlayerResponse>> {
+    return this.client.request<T.TransfermarktPlayerResponse>('POST', '/v1/transfermarkt/player', { body: params }, options);
   }
 }

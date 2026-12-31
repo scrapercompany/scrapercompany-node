@@ -107,6 +107,83 @@ export class Arxiv {
   }
 }
 
+/** ClinicalTrials.gov: https://scrapercompany.com/apis */
+export class Clinicaltrials {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 500,000+ clinical trials by condition, drug/intervention, sponsor and status.
+   *
+   * Search ClinicalTrials.gov v2 studies with sponsor, phase, enrollment, conditions, and
+   * completion dates.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/clinicaltrials-search
+   */
+  search(
+    params?: T.ClinicalTrialsSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.ClinicalTrialsSearchResponse>> {
+    return this.client.request<T.ClinicalTrialsSearchResponse>('POST', '/v1/clinicaltrials/search', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Fetch one ClinicalTrials.gov study record by NCT ID.
+   *
+   * Fetch full protocol summary, eligibility, interventions, sponsor, and status for one NCT
+   * study.
+   *
+   * Credits: 2 per study lookup (unknown NCT IDs and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/clinicaltrials-study
+   */
+  study(
+    params: T.ClinicalTrialsStudyRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.ClinicalTrialsStudyResponse>> {
+    return this.client.request<T.ClinicalTrialsStudyResponse>('POST', '/v1/clinicaltrials/study', { body: params }, options);
+  }
+}
+
+/** CrossRef DOIs: https://scrapercompany.com/apis */
+export class Crossref {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 160M+ scholarly works and DOIs with citation counts, authors, journals and funders.
+   *
+   * Search CrossRef scholarly articles, conference papers, and books by keyword, type, and year.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/crossref-search
+   */
+  search(
+    params?: T.CrossRefSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.CrossRefSearchResponse>> {
+    return this.client.request<T.CrossRefSearchResponse>('POST', '/v1/crossref/search', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Look up complete bibliographic metadata and citation counts for one DOI.
+   *
+   * Fetch complete CrossRef bibliographic metadata, authors, citations, funders, and licenses by
+   * DOI.
+   *
+   * Credits: 2 per DOI lookup (unknown DOIs and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/crossref-doi
+   */
+  doi(
+    params: T.CrossRefDoiRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.CrossRefDoiResponse>> {
+    return this.client.request<T.CrossRefDoiResponse>('POST', '/v1/crossref/doi', { body: params }, options);
+  }
+}
+
 /** Docker Hub: https://scrapercompany.com/apis */
 export class DockerHub {
   constructor(private readonly client: Transport) {}
@@ -165,6 +242,28 @@ export class Email {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/email/disposable', { body: params }, options);
+  }
+}
+
+/** Firefox Add-ons: https://scrapercompany.com/apis */
+export class FirefoxAddons {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 40,000+ Firefox extensions with daily active users, ratings, authors and support links.
+   *
+   * Search the official Mozilla Firefox Add-ons directory by keyword, type, category, and sort
+   * order.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/firefox-addons-search
+   */
+  search(
+    params?: T.FirefoxAddonsSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.FirefoxAddonsSearchResponse>> {
+    return this.client.request<T.FirefoxAddonsSearchResponse>('POST', '/v1/firefox_addons/search', { body: params ?? {} }, options);
   }
 }
 
@@ -392,6 +491,45 @@ export class HackerNews {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/hacker_news/user', { body: params }, options);
+  }
+}
+
+/** Hugging Face Hub: https://scrapercompany.com/apis */
+export class Huggingface {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 1M+ AI models on Hugging Face Hub with downloads, likes, pipeline tags and trending
+   * scores.
+   *
+   * Search open-source AI models on Hugging Face Hub by keyword, task pipeline, author, and sort
+   * order.
+   *
+   * Credits: 2 per models search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/huggingface-models
+   */
+  models(
+    params?: T.HuggingFaceModelsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.HuggingFaceModelsResponse>> {
+    return this.client.request<T.HuggingFaceModelsResponse>('POST', '/v1/huggingface/models', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Search open-source AI datasets on Hugging Face Hub with downloads, likes and tags.
+   *
+   * Search AI datasets on Hugging Face Hub by keyword, author, and sort order.
+   *
+   * Credits: 2 per datasets search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/huggingface-datasets
+   */
+  datasets(
+    params?: T.HuggingFaceDatasetsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.HuggingFaceDatasetsResponse>> {
+    return this.client.request<T.HuggingFaceDatasetsResponse>('POST', '/v1/huggingface/datasets', { body: params ?? {} }, options);
   }
 }
 
@@ -1023,5 +1161,27 @@ export class Wikipedia {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/wikipedia/article', { body: params }, options);
+  }
+}
+
+/** WordPress Plugins: https://scrapercompany.com/apis */
+export class Wordpress {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 60,000+ WordPress.org plugins with active installs, ratings, authors and support
+   * metrics.
+   *
+   * Search or browse the official WordPress.org Plugin Directory.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/wordpress-plugins
+   */
+  plugins(
+    params?: T.WordPressPluginsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.WordPressPluginsResponse>> {
+    return this.client.request<T.WordPressPluginsResponse>('POST', '/v1/wordpress/plugins', { body: params ?? {} }, options);
   }
 }

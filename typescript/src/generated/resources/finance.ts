@@ -146,6 +146,44 @@ export class Coingecko {
   }
 }
 
+/** CoinPaprika Crypto: https://scrapercompany.com/apis */
+export class Coinpaprika {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Fetch top cryptocurrency tickers with market cap, 24h volume, beta and ATH stats.
+   *
+   * Fetch live CoinPaprika market tickers with supply, ATH drawdown, and multi-period percentage
+   * changes.
+   *
+   * Credits: 2 per tickers page (empty results and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/coinpaprika-tickers
+   */
+  tickers(
+    params?: T.CoinPaprikaTickersRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.CoinPaprikaTickersResponse>> {
+    return this.client.request<T.CoinPaprikaTickersResponse>('POST', '/v1/coinpaprika/tickers', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Search cryptocurrencies and exchanges on CoinPaprika.
+   *
+   * Search CoinPaprika coins and exchanges by keyword or ticker symbol.
+   *
+   * Credits: 2 per search (empty results and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/coinpaprika-search
+   */
+  search(
+    params: T.CoinPaprikaSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.CoinPaprikaSearchResponse>> {
+    return this.client.request<T.CoinPaprikaSearchResponse>('POST', '/v1/coinpaprika/search', { body: params }, options);
+  }
+}
+
 /** Compliance: https://scrapercompany.com/apis */
 export class Compliance {
   constructor(private readonly client: Transport) {}
@@ -340,6 +378,27 @@ export class EarningsCalendar {
   }
 }
 
+/** FDIC US Banks: https://scrapercompany.com/apis */
+export class Fdic {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search FDIC-insured US banks with assets, deposits, ROA/ROE, branches and CERT IDs.
+   *
+   * Search official FDIC BankFind US bank records sorted by total assets.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/fdic-institutions
+   */
+  institutions(
+    params?: T.FdicInstitutionsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.FdicInstitutionsResponse>> {
+    return this.client.request<T.FdicInstitutionsResponse>('POST', '/v1/fdic/institutions', { body: params ?? {} }, options);
+  }
+}
+
 /** Finance: https://scrapercompany.com/apis */
 export class Finance {
   constructor(private readonly client: Transport) {}
@@ -413,6 +472,45 @@ export class Finviz {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/finviz/quote', { body: params }, options);
+  }
+}
+
+/** GeckoTerminal DEX: https://scrapercompany.com/apis */
+export class Geckoterminal {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Fetch trending on-chain DEX pools across 200+ blockchains with liquidity, volume and price
+   * change.
+   *
+   * Fetch trending DEX pools globally or on a specific blockchain network (Solana, Ethereum, Base,
+   * Arbitrum).
+   *
+   * Credits: 2 per trending pools page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/geckoterminal-trending
+   */
+  trending(
+    params?: T.GeckoTerminalTrendingRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.GeckoTerminalTrendingResponse>> {
+    return this.client.request<T.GeckoTerminalTrendingResponse>('POST', '/v1/geckoterminal/trending', { body: params ?? {} }, options);
+  }
+
+  /**
+   * Search on-chain DEX pools by token symbol, name or contract address.
+   *
+   * Search DEX liquidity pools on GeckoTerminal by token symbol, name, or address.
+   *
+   * Credits: 2 per pool search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/geckoterminal-search
+   */
+  search(
+    params: T.GeckoTerminalSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.GeckoTerminalSearchResponse>> {
+    return this.client.request<T.GeckoTerminalSearchResponse>('POST', '/v1/geckoterminal/search', { body: params }, options);
   }
 }
 

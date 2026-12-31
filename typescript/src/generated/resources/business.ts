@@ -338,6 +338,28 @@ export class Clutch {
   }
 }
 
+/** CMS US Hospitals: https://scrapercompany.com/apis */
+export class CmsHospitals {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search 5,400+ US Medicare hospitals with phones, star ratings, ownership and quality metrics.
+   *
+   * Search official US CMS Hospital General Information records by state, name, city, type, and
+   * rating.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/cms-hospitals-search
+   */
+  search(
+    params?: T.CmsHospitalsSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.CmsHospitalsSearchResponse>> {
+    return this.client.request<T.CmsHospitalsSearchResponse>('POST', '/v1/cms_hospitals/search', { body: params ?? {} }, options);
+  }
+}
+
 /** Code Violations: https://scrapercompany.com/apis */
 export class CodeViolations {
   constructor(private readonly client: Transport) {}
@@ -1327,6 +1349,27 @@ export class Nhtsa {
   }
 }
 
+/** North Data EU Companies: https://scrapercompany.com/apis */
+export class Northdata {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search European companies, register numbers and locations on North Data.
+   *
+   * Search European companies across DE, FR, AT, CH, BE, UK, and more on North Data.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/northdata-search
+   */
+  search(
+    params: T.NorthDataSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.NorthDataSearchResponse>> {
+    return this.client.request<T.NorthDataSearchResponse>('POST', '/v1/northdata/search', { body: params }, options);
+  }
+}
+
 /** Norway Companies (BRREG): https://scrapercompany.com/apis */
 export class NorwayBrreg {
   constructor(private readonly client: Transport) {}
@@ -1769,6 +1812,49 @@ export class UkContracts {
   }
 }
 
+/** US Attorneys: https://scrapercompany.com/apis */
+export class UsAttorneys {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search US licensed attorneys across CA, FL, NY, TX, PA, OH, NC, and CO state bars.
+   *
+   * Search official US state bar and court registries by state, name, city, firm, or bar number.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/us-attorneys-search
+   */
+  search(
+    params: T.UsAttorneysSearchRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.UsAttorneysSearchResponse>> {
+    return this.client.request<T.UsAttorneysSearchResponse>('POST', '/v1/us_attorneys/search', { body: params }, options);
+  }
+}
+
+/** US Congress Disclosures: https://scrapercompany.com/apis */
+export class UsCongress {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search US House financial disclosures and congressional stock trade (PTR) filings.
+   *
+   * Search official US House Clerk financial disclosure filings and Periodic Transaction Reports
+   * (stock trades).
+   *
+   * Credits: 2 per search (empty results and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/us-congress-disclosures
+   */
+  disclosures(
+    params?: T.UsCongressDisclosuresRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.UsCongressDisclosuresResponse>> {
+    return this.client.request<T.UsCongressDisclosuresResponse>('POST', '/v1/us_congress/disclosures', { body: params ?? {} }, options);
+  }
+}
+
 /** US Entities: https://scrapercompany.com/apis */
 export class UsEntities {
   constructor(private readonly client: Transport) {}
@@ -1914,5 +2000,26 @@ export class WebsiteContacts {
     options?: RequestOptions,
   ): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/contacts/extract', { body: params }, options);
+  }
+}
+
+/** Y Combinator Directory: https://scrapercompany.com/apis */
+export class Ycombinator {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Y Combinator startups by keyword, batch, industry, hiring status and stage.
+   *
+   * Search 5,000+ Y Combinator companies via YC's live directory index.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/ycombinator-companies
+   */
+  companies(
+    params?: T.YCombinatorCompaniesRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.YCombinatorCompaniesResponse>> {
+    return this.client.request<T.YCombinatorCompaniesResponse>('POST', '/v1/ycombinator/companies', { body: params ?? {} }, options);
   }
 }

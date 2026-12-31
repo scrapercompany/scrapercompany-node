@@ -398,6 +398,70 @@ export class Dice {
   }
 }
 
+/** Himalayas Remote Jobs: https://scrapercompany.com/apis */
+export class Himalayas {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Browse and filter 120,000+ remote jobs with salaries and timezone restrictions on Himalayas.
+   *
+   * Fetch remote job listings from Himalayas.app with offset pagination and location/seniority
+   * filters.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/himalayas-jobs
+   */
+  jobs(
+    params?: T.HimalayasJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.HimalayasJobsResponse>> {
+    return this.client.request<T.HimalayasJobsResponse>('POST', '/v1/himalayas/jobs', { body: params ?? {} }, options);
+  }
+}
+
+/** Hiring.Cafe Jobs: https://scrapercompany.com/apis */
+export class HiringCafe {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search cross-ATS company career-site jobs with salaries and funding data on Hiring.Cafe.
+   *
+   * Search jobs indexed across 40+ ATS platforms on Hiring.Cafe by keyword and workplace type.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/hiring-cafe-jobs
+   */
+  jobs(
+    params: T.HiringCafeJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.HiringCafeJobsResponse>> {
+    return this.client.request<T.HiringCafeJobsResponse>('POST', '/v1/hiring_cafe/jobs', { body: params }, options);
+  }
+}
+
+/** Jobicy Remote Jobs: https://scrapercompany.com/apis */
+export class Jobicy {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search remote jobs with annual salaries, regions and industries on Jobicy.
+   *
+   * Search remote jobs on Jobicy by keyword tag, geographic region, and industry.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/jobicy-jobs
+   */
+  jobs(
+    params?: T.JobicyJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.JobicyJobsResponse>> {
+    return this.client.request<T.JobicyJobsResponse>('POST', '/v1/jobicy/jobs', { body: params ?? {} }, options);
+  }
+}
+
 /** Naukri Jobs: https://scrapercompany.com/apis */
 export class Naukri {
   constructor(private readonly client: Transport) {}
@@ -450,6 +514,82 @@ export class Naukri {
    */
   job(params?: T.NaukriJobRequest, options?: RequestOptions): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/naukri/job', { body: params ?? {} }, options);
+  }
+}
+
+/** Naukrigulf Jobs: https://scrapercompany.com/apis */
+export class Naukrigulf {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search Middle East / Gulf jobs (UAE, Saudi Arabia, Qatar, Kuwait) on Naukrigulf.
+   *
+   * Search Naukrigulf jobs by keyword, Gulf city/country, and experience years.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/naukrigulf-jobs
+   */
+  jobs(
+    params?: T.NaukriGulfJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.NaukriGulfJobsResponse>> {
+    return this.client.request<T.NaukriGulfJobsResponse>('POST', '/v1/naukrigulf/jobs', { body: params ?? {} }, options);
+  }
+}
+
+/** Reed UK Jobs: https://scrapercompany.com/apis */
+export class Reed {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search UK job listings with salaries on Reed.co.uk.
+   *
+   * Search UK job listings on Reed.co.uk by keyword, location, salary range, and remote filter.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/reed-jobs
+   */
+  jobs(
+    params: T.ReedJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.ReedJobsResponse>> {
+    return this.client.request<T.ReedJobsResponse>('POST', '/v1/reed/jobs', { body: params }, options);
+  }
+
+  /**
+   * Fetch full UK job details from Reed.co.uk by job ID or URL.
+   *
+   * Fetch complete job description, employer, salary, contract type, and location from Reed.co.uk.
+   *
+   * Credits: 2 per job detail lookup (missing jobs and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/reed-job
+   */
+  job(params: T.ReedJobRequest, options?: RequestOptions): Promise<ApiResponse<T.ReedJobResponse>> {
+    return this.client.request<T.ReedJobResponse>('POST', '/v1/reed/job', { body: params }, options);
+  }
+}
+
+/** RemoteOK Jobs: https://scrapercompany.com/apis */
+export class Remoteok {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search remote tech and startup jobs with USD salaries and tags on RemoteOK.
+   *
+   * Search live remote tech jobs from RemoteOK by keyword, skill tag, company, and minimum salary.
+   *
+   * Credits: 2 per search (empty results and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/remoteok-jobs
+   */
+  jobs(
+    params?: T.RemoteOkJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.RemoteOkJobsResponse>> {
+    return this.client.request<T.RemoteOkJobsResponse>('POST', '/v1/remoteok/jobs', { body: params ?? {} }, options);
   }
 }
 
@@ -638,5 +778,70 @@ export class Upwork {
    */
   job(params?: T.UpworkJobRequest, options?: RequestOptions): Promise<ApiResponse<T.JsonObject>> {
     return this.client.request<T.JsonObject>('POST', '/v1/upwork/job', { body: params ?? {} }, options);
+  }
+}
+
+/** Welcome to the Jungle: https://scrapercompany.com/apis */
+export class WelcomeToTheJungle {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search European & US startup/tech jobs on Welcome to the Jungle with salaries and remote
+   * policies.
+   *
+   * Search Welcome to the Jungle jobs by keyword, country code, contract type, remote policy, and
+   * language.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/wttj-jobs
+   */
+  jobs(
+    params?: T.WttjJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.WttjJobsResponse>> {
+    return this.client.request<T.WttjJobsResponse>('POST', '/v1/wttj/jobs', { body: params ?? {} }, options);
+  }
+}
+
+/** Wellfound Jobs: https://scrapercompany.com/apis */
+export class Wellfound {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search startup jobs, salaries, equity and company badges on Wellfound.
+   *
+   * Search public startup job listings on Wellfound by role and optional location.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/wellfound-jobs
+   */
+  jobs(
+    params?: T.WellfoundJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.WellfoundJobsResponse>> {
+    return this.client.request<T.WellfoundJobsResponse>('POST', '/v1/wellfound/jobs', { body: params ?? {} }, options);
+  }
+}
+
+/** Xing Jobs: https://scrapercompany.com/apis */
+export class Xing {
+  constructor(private readonly client: Transport) {}
+
+  /**
+   * Search DACH jobs (Germany, Austria, Switzerland) with EUR salary estimates on Xing.
+   *
+   * Search German, Austrian, and Swiss job listings on Xing by keyword and city.
+   *
+   * Credits: 2 per search page (empty pages and failed requests are free)
+   *
+   * @see https://scrapercompany.com/docs/reference/xing-jobs
+   */
+  jobs(
+    params: T.XingJobsRequest,
+    options?: RequestOptions,
+  ): Promise<ApiResponse<T.XingJobsResponse>> {
+    return this.client.request<T.XingJobsResponse>('POST', '/v1/xing/jobs', { body: params }, options);
   }
 }
