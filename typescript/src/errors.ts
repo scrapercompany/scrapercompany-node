@@ -17,6 +17,32 @@ export class ScraperCompanyError extends Error {
 /** No API key was passed and `SCRAPERCOMPANY_API_KEY` is not set. */
 export class MissingAPIKeyError extends ScraperCompanyError {}
 
+export interface CreditLimitExceededInit {
+  creditsCharged?: number | null;
+  totalCreditsCharged: number;
+  maxCredits: number;
+  path: string;
+  response?: unknown;
+}
+
+/** A call exceeded the configured `maxCredits` client or per-call guardrail. */
+export class CreditLimitExceededError extends ScraperCompanyError {
+  readonly creditsCharged: number | null;
+  readonly totalCreditsCharged: number;
+  readonly maxCredits: number;
+  readonly path: string;
+  readonly response?: unknown;
+
+  constructor(message: string, init: CreditLimitExceededInit) {
+    super(message);
+    this.creditsCharged = init.creditsCharged ?? null;
+    this.totalCreditsCharged = init.totalCreditsCharged;
+    this.maxCredits = init.maxCredits;
+    this.path = init.path;
+    this.response = init.response;
+  }
+}
+
 /** The API answered 2xx but the body was not valid JSON. */
 export class InvalidResponseError extends ScraperCompanyError {
   readonly status: number;

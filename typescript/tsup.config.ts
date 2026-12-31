@@ -1,7 +1,11 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: {
+    index: 'src/index.ts',
+    'compat/serpapi': 'src/compat/serpapi.ts',
+    'compat/firecrawl': 'src/compat/firecrawl.ts',
+  },
   format: ['esm', 'cjs'],
   dts: true,
   sourcemap: false,

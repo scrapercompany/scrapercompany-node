@@ -26,8 +26,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/scrapercompany/scrapercompany-node.git",
-    "directory": "typescript"
+    "url": "git+https://github.com/scrapercompany/scrapercompany-node.git"
   },
   "license": "MIT",
   "author": "ScraperCompany (https://scrapercompany.com)",
@@ -45,6 +44,26 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./compat/serpapi": {
+      "import": {
+        "types": "./dist/compat/serpapi.d.ts",
+        "default": "./dist/compat/serpapi.js"
+      },
+      "require": {
+        "types": "./dist/compat/serpapi.d.cts",
+        "default": "./dist/compat/serpapi.cjs"
+      }
+    },
+    "./compat/firecrawl": {
+      "import": {
+        "types": "./dist/compat/firecrawl.d.ts",
+        "default": "./dist/compat/firecrawl.js"
+      },
+      "require": {
+        "types": "./dist/compat/firecrawl.d.cts",
+        "default": "./dist/compat/firecrawl.cjs"
       }
     },
     "./package.json": "./package.json"

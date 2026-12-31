@@ -52,8 +52,8 @@ describe('README', () => {
     await new AsyncFunction('ScraperCompany', body(BLOCKS[0] as string))(Patched);
     vi.restoreAllMocks();
     expect(logs.length).toBeGreaterThanOrEqual(2);
-    const calendarOp = OPERATIONS.find((o) => o.operation_id === 'google_calendar');
-    expect(logs.at(-1)).toBe(`charged ${calendarOp?.credits}, 999 credits left`);
+    const calCredits = OPERATIONS.find((o) => o.operation_id === 'google_calendar')?.credits ?? 8;
+    expect(logs.at(-1)).toBe(`charged ${calCredits}, 999 credits left`);
   });
 
   it('every ts block typechecks against the package types', () => {
@@ -61,7 +61,12 @@ describe('README', () => {
     let source = '';
     BLOCKS.forEach((block, i) => {
       for (const line of importLines(block))
-        imports.add(line.replace("'scrapercompany'", "'../src/index.js'"));
+        imports.add(
+          line
+            .replace("'scrapercompany'", "'../src/index.js'")
+            .replace("'scrapercompany/compat/serpapi'", "'../src/compat/serpapi.js'")
+            .replace("'scrapercompany/compat/firecrawl'", "'../src/compat/firecrawl.js'"),
+        );
       // Blocks that declare their own client/token get no parameter of that name.
       const params = [
         /\b(?:const|let) client\b/.test(block) ? '' : 'client: ScraperCompany',
@@ -69,7 +74,10 @@ describe('README', () => {
       ].filter(Boolean);
       source += `\nexport async function example${i}(${params.join(', ')}) {\n${body(block)}\n}\n`;
     });
-    source = `import { ScraperCompany } from '../src/index.js';\n${[...imports].filter((l) => !l.includes('{ ScraperCompany }')).join('\n')}\n${source}`;
+    const dedupedImports = [...imports]
+      .filter((l) => !l.includes('{ ScraperCompany }'))
+      .map((l) => l.replace(/\bScraperCompany,\s*/g, '').replace(/,\s*ScraperCompany\b/g, ''));
+    source = `import { ScraperCompany } from '../src/index.js';\n${dedupedImports.join('\n')}\n${source}`;
     const file = join(here, '__readme_check__.ts');
     const host = ts.createCompilerHost({});
     const original = host.readFile.bind(host);

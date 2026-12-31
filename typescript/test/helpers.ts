@@ -10,7 +10,7 @@ export interface ManifestOp {
   operation_id: string;
   ts_resource: string;
   ts_method: string;
-  http_method: 'GET' | 'POST';
+  http_method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   path: string;
   status: number;
   credits: number;

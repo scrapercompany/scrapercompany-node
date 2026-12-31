@@ -7,6 +7,7 @@ import {
   type Transport,
 } from './core.js';
 import { Resources } from './generated/resources.js';
+import { type JobInput, type JobLike, type WaitForJobOptions, waitForJob } from './jobs.js';
 
 /**
  * Client for the ScraperCompany API.
@@ -25,6 +26,7 @@ export class ScraperCompany extends Resources implements Transport {
   readonly baseUrl: string;
   readonly timeout: number;
   readonly maxRetries: number;
+  readonly maxCredits: number | undefined;
   readonly #core: HttpCore;
 
   constructor(options: ClientOptions = {}) {
@@ -34,11 +36,16 @@ export class ScraperCompany extends Resources implements Transport {
     this.baseUrl = core.baseUrl;
     this.timeout = core.timeout;
     this.maxRetries = core.maxRetries;
+    this.maxCredits = core.maxCredits;
+  }
+
+  /** Cumulative credits charged across calls made by this client instance. */
+  get creditsSpent(): number {
+    return this.#core.creditsSpent;
   }
 
   /**
-   * Send a request with auth, retries and error mapping. The generated methods call this; use it
-   * directly for an endpoint the SDK does not wrap yet:
+   * Send a request with auth, retries, credit guardrails and error mapping.
    *
    * ```ts
    * await client.request('POST', '/v1/calendar', { body: { token, days: 30 } });
@@ -51,6 +58,14 @@ export class ScraperCompany extends Resources implements Transport {
     options?: RequestOptions,
   ): Promise<ApiResponse<T>> {
     return this.#core.request<T>(method, path, req, options);
+  }
+
+  /** Poll an async or calendar job with exponential backoff until terminal status. */
+  waitForJob<T extends JobLike = JobLike>(
+    job: JobInput,
+    options?: WaitForJobOptions<T>,
+  ): Promise<ApiResponse<T>> {
+    return waitForJob<T>(this.#core, job, options);
   }
 
   /** A copy of this client with some options changed. */

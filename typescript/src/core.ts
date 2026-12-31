@@ -2,6 +2,7 @@ import {
   APIConnectionError,
   APITimeoutError,
   APIUserAbortError,
+  CreditLimitExceededError,
   InvalidResponseError,
   MissingAPIKeyError,
   makeStatusError,
@@ -17,7 +18,19 @@ export const DEFAULT_MAX_RETRIES = 2;
 /** Longest delay `setTimeout` accepts; anything larger fires immediately. */
 const MAX_TIMER_MS = 2_147_483_647;
 
-export type HttpMethod = 'GET' | 'POST';
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+/** Credit charge event emitted to `onCharge` callbacks after a billable call. */
+export interface ChargeInfo {
+  creditsCharged: number;
+  creditsRemaining: number | null;
+  path: string;
+  method: HttpMethod;
+  requestId: string | null;
+  totalCreditsCharged: number;
+}
+
+export type OnChargeCallback = (info: ChargeInfo) => void | Promise<void>;
 
 /** Options for one call, passed as the last argument of any method. */
 export interface RequestOptions {
@@ -29,8 +42,10 @@ export interface RequestOptions {
   maxRetries?: number;
   /** Extra headers for this call. */
   headers?: Record<string, string>;
-  /** Idempotency-Key for endpoints that take one (`calendarJobs.submit`); generated when omitted. */
+  /** Idempotency-Key for endpoints that take one (`calendarJobs.submit`, `asyncJobs.submit`). */
   idempotencyKey?: string;
+  /** Per-call safety cap on credits charged. Throws {@link CreditLimitExceededError} if exceeded. */
+  maxCredits?: number;
 }
 
 export interface ClientOptions {
@@ -44,8 +59,12 @@ export interface ClientOptions {
   maxRetries?: number;
   /** Headers sent with every request. */
   defaultHeaders?: Record<string, string>;
-  /** A custom `fetch` (instrumentation, tests, Node < 18 polyfills). Defaults to the global one. */
+  /** A custom `fetch` (proxies, tests, Node < 18 polyfills). Defaults to the global one. */
   fetch?: typeof fetch;
+  /** Callback invoked after each billable response with credit usage details. */
+  onCharge?: OnChargeCallback;
+  /** Optional cumulative credit budget guardrail for this client instance. */
+  maxCredits?: number;
 }
 
 /** A successful API response: the parsed JSON plus what the API said about the call. */
@@ -112,6 +131,14 @@ function assertMaxRetries(value: number): number {
   return value;
 }
 
+function assertMaxCredits(value: number | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || Number.isNaN(value) || value < 0) {
+    throw new ScraperCompanyError(`maxCredits must be a number >= 0, got ${value}`);
+  }
+  return value;
+}
+
 /** Validate a timeout in ms. `0` and `Infinity` mean "no timeout"; huge values are capped. */
 function normalizeTimeout(value: number): number {
   if (typeof value !== 'number' || Number.isNaN(value) || value < 0) {
@@ -126,7 +153,7 @@ function isUndiciTimeout(err: unknown): boolean {
   return code === 'UND_ERR_HEADERS_TIMEOUT' || code === 'UND_ERR_BODY_TIMEOUT';
 }
 
-function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+export function sleepMs(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
       reject(new APIUserAbortError());
@@ -149,14 +176,17 @@ function runtimeName(): string {
   return versions?.node ? `node/${versions.node}` : 'js';
 }
 
-/** @internal The HTTP engine: auth, retries, timeouts, error mapping and credit reporting. */
+/** @internal The HTTP engine: auth, retries, timeouts, credit guardrails and error mapping. */
 export class HttpCore implements Transport {
   readonly baseUrl: string;
   readonly timeout: number;
   readonly maxRetries: number;
+  readonly maxCredits: number | undefined;
+  readonly onCharge: OnChargeCallback | undefined;
   readonly defaultHeaders: Readonly<Record<string, string>>;
   readonly #apiKey: string;
   readonly #fetch: typeof fetch;
+  #creditsSpent = 0;
 
   constructor(options: ClientOptions = {}) {
     const apiKey = options.apiKey ?? env('SCRAPERCOMPANY_API_KEY');
@@ -166,6 +196,7 @@ export class HttpCore implements Transport {
       );
     }
     const maxRetries = assertMaxRetries(options.maxRetries ?? DEFAULT_MAX_RETRIES);
+    const maxCredits = assertMaxCredits(options.maxCredits);
     const f = options.fetch ?? (globalThis as { fetch?: typeof fetch }).fetch;
     if (!f) {
       throw new ScraperCompanyError(
@@ -180,7 +211,14 @@ export class HttpCore implements Transport {
     );
     this.timeout = normalizeTimeout(options.timeout ?? DEFAULT_TIMEOUT_MS);
     this.maxRetries = maxRetries;
+    this.maxCredits = maxCredits;
+    this.onCharge = options.onCharge;
     this.defaultHeaders = { ...options.defaultHeaders };
+  }
+
+  /** Cumulative credits charged across calls made by this client instance. */
+  get creditsSpent(): number {
+    return this.#creditsSpent;
   }
 
   /** The options this core was built from, with the key included (used by `withOptions`). */
@@ -190,6 +228,8 @@ export class HttpCore implements Transport {
       baseUrl: this.baseUrl,
       timeout: this.timeout,
       maxRetries: this.maxRetries,
+      maxCredits: this.maxCredits,
+      onCharge: this.onCharge,
       defaultHeaders: { ...this.defaultHeaders },
       fetch: this.#fetch,
     };
@@ -201,6 +241,19 @@ export class HttpCore implements Transport {
     req: { body?: unknown; query?: object; idempotent?: boolean } = {},
     options: RequestOptions = {},
   ): Promise<ApiResponse<T>> {
+    const callMaxCredits = assertMaxCredits(options.maxCredits);
+    if (this.maxCredits !== undefined && this.maxCredits > 0 && this.#creditsSpent >= this.maxCredits) {
+      throw new CreditLimitExceededError(
+        `Client credit budget exhausted (${this.#creditsSpent}/${this.maxCredits} credits spent) before calling ${path}.`,
+        {
+          creditsCharged: 0,
+          totalCreditsCharged: this.#creditsSpent,
+          maxCredits: this.maxCredits,
+          path,
+        },
+      );
+    }
+
     const url = this.baseUrl + (path.startsWith('/') ? path : `/${path}`) + serializeQuery(req.query);
     const headers = new Headers({
       accept: 'application/json',
@@ -210,8 +263,8 @@ export class HttpCore implements Transport {
     headers.set('x-api-key', this.#apiKey);
     for (const [k, v] of Object.entries(options.headers ?? {})) headers.set(k, v);
     let body: string | undefined;
-    if (method === 'POST') {
-      body = JSON.stringify(req.body ?? {});
+    if (req.body !== undefined) {
+      body = JSON.stringify(req.body);
       headers.set('content-type', 'application/json');
     }
     const idempotencyKey = options.idempotencyKey ?? (req.idempotent ? newIdempotencyKey() : undefined);
@@ -239,9 +292,6 @@ export class HttpCore implements Transport {
       const onUserAbort = () => controller.abort();
       userSignal?.addEventListener('abort', onUserAbort, { once: true });
 
-      // Phase 1 gets the response head; phase 2 reads the body. Only a failure before the head arrives
-      // may be retried: once the status line and headers (credit headers included) are in, the call may
-      // have completed and been charged, so a failure while reading the body is never retried.
       let response: Response | undefined;
       let text = '';
       let retryAfterMs: number | null = null;
@@ -249,8 +299,6 @@ export class HttpCore implements Transport {
       let failed = false;
       let beforeHead = true;
       try {
-        // 'manual': never follow a redirect, which would forward x-api-key (and replay the POST body) to
-        // wherever it points. A 3xx comes back as an APIStatusError, as it does with the Python SDK.
         response = await this.#fetch(url, {
           method,
           headers,
@@ -263,7 +311,7 @@ export class HttpCore implements Transport {
           retryAfterMs = retryDelay(attempts, parseRetryAfter(response.headers));
         }
         if (retryAfterMs !== null) {
-          response.body?.cancel().catch(() => {}); // release the connection; the body is not needed
+          response.body?.cancel().catch(() => {});
         } else {
           text = await response.text();
         }
@@ -281,17 +329,57 @@ export class HttpCore implements Transport {
           throw new APITimeoutError(`Request timed out after ${timeoutMs}ms.`, { cause: failure });
         }
         if (beforeHead && !last) {
-          await sleep(backoffDelay(attempts), userSignal);
+          await sleepMs(backoffDelay(attempts), userSignal);
           continue;
         }
         const reason = failure instanceof Error ? failure.message : String(failure);
         throw new APIConnectionError(`Connection error: ${reason}`, { cause: failure });
       }
       if (retryAfterMs !== null) {
-        await sleep(retryAfterMs, userSignal);
+        await sleepMs(retryAfterMs, userSignal);
         continue;
       }
-      return this.#process<T>(response as Response, text, attempts);
+      const res = this.#process<T>(response as Response, text, attempts);
+      const charged = res.creditsCharged;
+      if (charged !== null && charged > 0) {
+        this.#creditsSpent += charged;
+        if (this.onCharge) {
+          await this.onCharge({
+            creditsCharged: charged,
+            creditsRemaining: res.creditsRemaining,
+            path,
+            method,
+            requestId: res.requestId,
+            totalCreditsCharged: this.#creditsSpent,
+          });
+        }
+      }
+      const effectiveCharged = charged ?? 0;
+      if (callMaxCredits !== undefined && effectiveCharged > callMaxCredits) {
+        throw new CreditLimitExceededError(
+          `Call to ${path} charged ${effectiveCharged} credits, exceeding per-call maxCredits=${callMaxCredits}.`,
+          {
+            creditsCharged: effectiveCharged,
+            totalCreditsCharged: this.#creditsSpent,
+            maxCredits: callMaxCredits,
+            path,
+            response: res,
+          },
+        );
+      }
+      if (this.maxCredits !== undefined && this.#creditsSpent > this.maxCredits) {
+        throw new CreditLimitExceededError(
+          `Call to ${path} brought total spent to ${this.#creditsSpent} credits, exceeding client maxCredits=${this.maxCredits}.`,
+          {
+            creditsCharged: effectiveCharged,
+            totalCreditsCharged: this.#creditsSpent,
+            maxCredits: this.maxCredits,
+            path,
+            response: res,
+          },
+        );
+      }
+      return res;
     }
   }
 

@@ -32,7 +32,7 @@ describe('every API operation, called through the SDK against a recorded respons
       expect(method, `${op.ts_resource}.${op.ts_method} exists`).toBeTypeOf('function');
 
       const args: unknown[] = [...op.call.path];
-      if (op.http_method === 'POST' || Object.keys(op.call.params).length > 0) args.push(op.call.params);
+      if (op.expect_body !== null || Object.keys(op.call.params).length > 0) args.push(op.call.params);
       if (!method) throw new Error('method missing');
       const res = await method.apply(resource, args);
 
