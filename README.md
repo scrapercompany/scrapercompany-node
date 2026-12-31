@@ -12,8 +12,6 @@ Promise-based, zero runtime dependencies (uses the global `fetch`), ESM and Comm
 npm install scrapercompany
 ```
 
-> The package is not on npm yet. Until then, build it from this repository: `cd typescript && npm ci && npm pack`, then `npm install ./scrapercompany-*.tgz` in your project.
-
 Node.js 18 or newer. Create an API key at [scrapercompany.com](https://scrapercompany.com) and export it:
 
 ```bash
